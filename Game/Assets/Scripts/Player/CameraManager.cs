@@ -14,13 +14,15 @@ namespace IEEE.Noosphere.Player
         [SerializeField] private float maxZoomDistance = 9.5f;
         [SerializeField] private float minCollisionDistance = 1.4f;
         [SerializeField] private float heightOffset = 1.65f;
-        [SerializeField] private float pitchMin = -18f;
+        [SerializeField] private float pitchMin = -30f;
         [SerializeField] private float pitchMax = 55f;
         [SerializeField] private float followSmooth = 16f;
         [SerializeField] private LayerMask collisionMask = ~(1 << 2); // exclude Ignore Raycast
 
+        private const float DefaultPitch = 4f; // shallow so the Knowledge Core globe is in frame without looking up
+
         public float CurrentYaw { get; private set; }
-        public float CurrentPitch { get; private set; } = 11f;
+        public float CurrentPitch { get; private set; } = DefaultPitch;
         public bool IsFirstPerson { get; private set; }
 
         private Transform _target;
@@ -80,7 +82,7 @@ namespace IEEE.Noosphere.Player
             _isFocused = false;
             if (_target == null) return;
             CurrentYaw = _target.eulerAngles.y;
-            CurrentPitch = 11f;
+            CurrentPitch = DefaultPitch;
             _desiredZoomDistance = thirdPersonDistance;
             _currentDistance = thirdPersonDistance;
             UpdateThirdPersonImmediate();

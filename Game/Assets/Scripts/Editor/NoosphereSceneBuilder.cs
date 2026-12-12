@@ -102,6 +102,7 @@ namespace IEEE.Noosphere.Editor
 
         private const float TerraceZ = 31.0f;                 // Knowledge Core terrace center (world z)
         private const float CoreCenterZ = TerraceZ + 1.5f;    // Knowledge Core world z
+        private const float CoreSphereDrop = 4.0f;            // lowers the globe so it is visible without looking up
 
         public static void BuildMainScene(string scenePath)
         {
@@ -445,10 +446,10 @@ namespace IEEE.Noosphere.Editor
             var controller = CoreControllerFromModel(coreGo);
 
             // Official IEEE ISIMG SB Logo + NOOSPHERE title displayed cleanly in front of the Knowledge Core lattice
-            CreateWorldLogoSign(coreGo.transform, new Vector3(0f, 12.6f, -5.55f), new Vector2(4.8f, 1.45f), "CoreOfficialLogo", Quaternion.identity);
+            CreateWorldLogoSign(coreGo.transform, new Vector3(0f, 12.6f - CoreSphereDrop, -5.55f), new Vector2(4.8f, 1.45f), "CoreOfficialLogo", Quaternion.identity);
             CreateWorldText(coreGo.transform,
                 "<b>NOOSPHERE</b>\n<size=62%>Explore • Learn • Connect</size>",
-                new Vector3(0f, 10.1f, -5.55f),
+                new Vector3(0f, 10.1f - CoreSphereDrop, -5.55f),
                 Quaternion.identity,
                 7.2f,
                 ColWhite,
@@ -497,6 +498,10 @@ namespace IEEE.Noosphere.Editor
                 ctrl.ringBeta = FindDeepChild(inst.transform, "CoreRing_Beta");
                 ctrl.ringGamma = FindDeepChild(inst.transform, "CoreRing_Gamma");
 
+                // Lower the whole globe assembly (world-space, all parts share the same pivot height)
+                foreach (var part in new[] { ctrl.innerSphere, ctrl.outerLattice, ctrl.ringAlpha, ctrl.ringBeta, ctrl.ringGamma })
+                    if (part != null) part.position += Vector3.down * CoreSphereDrop;
+
                 if (ctrl.innerSphere != null)
                 {
                     var r = ctrl.innerSphere.GetComponent<Renderer>();
@@ -506,7 +511,7 @@ namespace IEEE.Noosphere.Editor
 
             var lightGo = new GameObject("CorePointLight");
             lightGo.transform.SetParent(coreGo.transform);
-            lightGo.transform.localPosition = new Vector3(0f, 10.6f, 0f);
+            lightGo.transform.localPosition = new Vector3(0f, 10.6f - CoreSphereDrop, 0f);
             var pl = lightGo.AddComponent<Light>();
             pl.type = LightType.Point;
             pl.color = new Color(0.20f, 0.72f, 1.0f);
@@ -516,7 +521,7 @@ namespace IEEE.Noosphere.Editor
 
             var burstGo = new GameObject("FinaleBurstParticles");
             burstGo.transform.SetParent(coreGo.transform);
-            burstGo.transform.localPosition = new Vector3(0f, 10.6f, 0f);
+            burstGo.transform.localPosition = new Vector3(0f, 10.6f - CoreSphereDrop, 0f);
             var ps = burstGo.AddComponent<ParticleSystem>();
             var main = ps.main;
             main.playOnAwake = false;
@@ -740,7 +745,7 @@ namespace IEEE.Noosphere.Editor
                 }
 
                 // Energy Conduit from Portal top to Knowledge Core
-                CreateConduitLink(parent, coreCtrl, s.id, portalPos + Vector3.up * 5.8f, new Vector3(0f, 12.2f, CoreCenterZ), s.color);
+                CreateConduitLink(parent, coreCtrl, s.id, portalPos + Vector3.up * 5.8f, new Vector3(0f, 12.2f - CoreSphereDrop, CoreCenterZ), s.color);
                 CreateAmbientParticles(destGo.transform, new Vector3(0f, 4f, 0f), 10f, s.color);
             }
 
