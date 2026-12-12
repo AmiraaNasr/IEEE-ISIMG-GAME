@@ -35,6 +35,7 @@ namespace IEEE.Noosphere.Player
         private float _stepTimer;
         private bool _canMove = true;
         private bool _wasGrounded;
+        private float _stepSmoothOffset; // visual-only offset that eases out CharacterController step pops
         private float _avatarBaseLocalY;
 
         // Procedural avatar parts from ExplorerAvatar.fbx
@@ -137,6 +138,7 @@ namespace IEEE.Noosphere.Player
             transform.SetPositionAndRotation(groundedPos, rotation);
             _verticalVelocity = -2f;
             _currentSpeed = 0f;
+            _stepSmoothOffset = 0f;
             _wasGrounded = true;
             if (_cc != null) _cc.enabled = true;
         }
@@ -194,8 +196,16 @@ namespace IEEE.Noosphere.Player
                 _verticalVelocity += gravity * Time.deltaTime;
 
             Vector3 velocity = moveDir * _currentSpeed + Vector3.up * _verticalVelocity;
+            float yBefore = transform.position.y;
+            bool groundedBefore = _wasGrounded;
             _cc.Move(velocity * Time.deltaTime);
             _wasGrounded = _cc.isGrounded;
+
+            // Grounded height jumps (curbs, dais steps) snap the capsule instantly; ease the avatar instead.
+            float dy = transform.position.y - yBefore;
+            if (groundedBefore && _wasGrounded && Mathf.Abs(dy) > 0.04f && Mathf.Abs(dy) <= _cc.stepOffset + 0.05f)
+                _stepSmoothOffset = Mathf.Clamp(_stepSmoothOffset - dy, -0.6f, 0.6f);
+            _stepSmoothOffset = Mathf.Lerp(_stepSmoothOffset, 0f, 1f - Mathf.Exp(-14f * Time.deltaTime));
 
             // Subtle footsteps
             if (_cc.isGrounded && _currentSpeed > 1.2f)
@@ -237,7 +247,7 @@ namespace IEEE.Noosphere.Player
                 if (_leftForearm != null) _leftForearm.localRotation = Quaternion.Euler(-16f * normSpeed, 0f, 0f);
                 if (_rightForearm != null) _rightForearm.localRotation = Quaternion.Euler(-16f * normSpeed, 0f, 0f);
                 if (_torso != null) _torso.localRotation = Quaternion.Euler(6f * normSpeed, Mathf.Sin(_animCycle) * 4f * normSpeed, 0f);
-                _avatarRoot.localPosition = new Vector3(0f, _avatarBaseLocalY + bob, 0f);
+                _avatarRoot.localPosition = new Vector3(0f, _avatarBaseLocalY + bob + _stepSmoothOffset, 0f);
             }
             else
             {
@@ -252,7 +262,7 @@ namespace IEEE.Noosphere.Player
                 if (_leftForearm != null) _leftForearm.localRotation = Quaternion.Slerp(_leftForearm.localRotation, Quaternion.Euler(-8f, 0f, 0f), dt);
                 if (_rightForearm != null) _rightForearm.localRotation = Quaternion.Slerp(_rightForearm.localRotation, Quaternion.Euler(-8f, 0f, 0f), dt);
                 if (_torso != null) _torso.localRotation = Quaternion.Slerp(_torso.localRotation, Quaternion.identity, dt);
-                _avatarRoot.localPosition = new Vector3(0f, _avatarBaseLocalY + idleBreath, 0f);
+                _avatarRoot.localPosition = new Vector3(0f, _avatarBaseLocalY + idleBreath + _stepSmoothOffset, 0f);
             }
 
             if (_interactPulse > 0f)

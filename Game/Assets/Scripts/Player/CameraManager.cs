@@ -14,7 +14,7 @@ namespace IEEE.Noosphere.Player
         [SerializeField] private float maxZoomDistance = 9.5f;
         [SerializeField] private float minCollisionDistance = 1.4f;
         [SerializeField] private float heightOffset = 1.65f;
-        [SerializeField] private float pitchMin = -30f;
+        private float pitchMin = -30f; // not serialized: old scenes stored -18
         [SerializeField] private float pitchMax = 55f;
         [SerializeField] private float followSmooth = 16f;
         [SerializeField] private LayerMask collisionMask = ~(1 << 2); // exclude Ignore Raycast

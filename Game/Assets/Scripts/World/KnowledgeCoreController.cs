@@ -104,15 +104,15 @@ namespace IEEE.Noosphere.World
             Color col = active ? link.activeColor : _dormantColor;
             if (link.beamLine != null)
             {
-                link.beamLine.startWidth = active ? 0.32f : 0.08f;
-                link.beamLine.endWidth = active ? 0.24f : 0.08f;
+                link.beamLine.startWidth = active ? 0.36f : 0.14f;
+                link.beamLine.endWidth = active ? 0.28f : 0.12f;
                 link.beamLine.startColor = col;
                 link.beamLine.endColor = active ? Color.cyan : _dormantColor;
                 if (link.beamLine.material != null)
                 {
                     link.beamLine.material.SetColor("_BaseColor", col);
                     if (link.beamLine.material.HasProperty("_EmissionColor"))
-                        link.beamLine.material.SetColor("_EmissionColor", col * (active ? 3.5f : 0.4f));
+                        link.beamLine.material.SetColor("_EmissionColor", col * (active ? 3.5f : 0.9f));
                 }
             }
             if (link.nodeOrbRenderer != null && link.nodeOrbRenderer.material != null)
@@ -128,7 +128,7 @@ namespace IEEE.Noosphere.World
             float speedScale = 1f + _energyLevel * 2.0f;
             if (corePointLight != null)
             {
-                corePointLight.intensity = 4f + _energyLevel * 10f;
+                corePointLight.intensity = 6f + _energyLevel * 10f;
                 corePointLight.range = 42f + _energyLevel * 25f;
             }
             if (innerSphere != null)
@@ -166,6 +166,90 @@ namespace IEEE.Noosphere.World
                 Vector3 end = c.beamLine.GetPosition(c.beamLine.positionCount - 1);
                 c.pulsePacket.position = Vector3.Lerp(start, end, ping);
             }
+        }
+
+        public const float FragmentFlightSeconds = 1.8f;
+
+        /// <summary>
+        /// A glowing knowledge fragment arcs from a completed community into the globe,
+        /// then lights that community's conduit and brightens the Core.
+        /// </summary>
+        public void LaunchFragment(string communityId, Vector3 from)
+        {
+            ConduitLink link = conduits.Find(c => c.communityId == communityId);
+            Color col = link != null ? link.activeColor : Color.cyan;
+            StartCoroutine(FragmentRoutine(communityId, from, col, link));
+        }
+
+        private IEnumerator FragmentRoutine(string communityId, Vector3 from, Color col, ConduitLink link)
+        {
+            Vector3 to = innerSphere != null ? innerSphere.position : transform.position + Vector3.up * 7f;
+
+            var frag = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            frag.name = $"KnowledgeFragment_{communityId}";
+            Destroy(frag.GetComponent<Collider>());
+            frag.transform.position = from;
+            frag.transform.localScale = Vector3.one * 0.7f;
+
+            // Reuse an existing scene material so no shader can be stripped from the build
+            Material baseMat = link != null && link.nodeOrbRenderer != null ? link.nodeOrbRenderer.sharedMaterial : null;
+            Material mat = baseMat != null ? new Material(baseMat) : null;
+            if (mat != null)
+            {
+                if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", col);
+                if (mat.HasProperty("_EmissionColor")) mat.SetColor("_EmissionColor", col * 5f);
+                frag.GetComponent<Renderer>().sharedMaterial = mat;
+            }
+
+            var trail = frag.AddComponent<TrailRenderer>();
+            trail.time = 0.55f;
+            trail.startWidth = 0.45f;
+            trail.endWidth = 0f;
+            trail.startColor = col;
+            trail.endColor = new Color(col.r, col.g, col.b, 0f);
+            if (mat != null) trail.sharedMaterial = mat;
+
+            var glow = frag.AddComponent<Light>();
+            glow.type = LightType.Point;
+            glow.color = col;
+            glow.intensity = 6f;
+            glow.range = 8f;
+
+            Vector3 peak = Vector3.Lerp(from, to, 0.5f) + Vector3.up * 9f;
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.unscaledDeltaTime / FragmentFlightSeconds;
+                float e = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
+                Vector3 a = Vector3.Lerp(from, peak, e);
+                Vector3 b = Vector3.Lerp(peak, to, e);
+                frag.transform.position = Vector3.Lerp(a, b, e);
+                frag.transform.localScale = Vector3.one * Mathf.Lerp(0.7f, 1.1f, Mathf.Sin(e * Mathf.PI));
+                yield return null;
+            }
+
+            Destroy(frag);
+            if (mat != null) Destroy(mat, 1f);
+            ActivateConduit(communityId);
+            if (!_finaleActive) StartCoroutine(ArrivalFlash(col));
+        }
+
+        private IEnumerator ArrivalFlash(Color col)
+        {
+            if (corePointLight == null) yield break;
+            Color baseCol = corePointLight.color;
+            float baseIntensity = corePointLight.intensity;
+            float t = 0f;
+            while (t < 0.9f)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = 1f - t / 0.9f;
+                corePointLight.color = Color.Lerp(baseCol, col, k);
+                corePointLight.intensity = baseIntensity + 14f * k;
+                yield return null;
+            }
+            corePointLight.color = baseCol;
+            UpdateCoreIntensity();
         }
     }
 }

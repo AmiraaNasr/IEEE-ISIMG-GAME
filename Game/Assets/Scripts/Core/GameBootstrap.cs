@@ -48,6 +48,10 @@ namespace IEEE.Noosphere.Core
 
         private void Awake()
         {
+            // Hub layout + colliders (stairs, Core terrace, walkable daises, solid props, island zones).
+            // Applied at runtime so an already-built scene gets the fixes without a rebuild.
+            NoosphereWorldLayout.Apply(knowledgeCore, attractLookTarget);
+
             LoadExhibitionConfig();
 
             Screen.SetResolution(_config.targetWidth, _config.targetHeight, _config.fullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
@@ -204,8 +208,14 @@ namespace IEEE.Noosphere.Core
             {
                 progressionManager.OnCommunityCompleted += (id, _, _) =>
                 {
-                    knowledgeCore?.ActivateConduit(id);
                     destinationManager?.MarkStationCompleted(id);
+                    var from = destinationManager?.GetFastTravelPoint(id);
+                    if (knowledgeCore != null && from != null)
+                        knowledgeCore.LaunchFragment(id, from.position + Vector3.up * 2.5f);
+                    else
+                        knowledgeCore?.ActivateConduit(id);
+                    audioManager?.PlayNodeActivate();
+                    ShowProgressToast(id);
                 };
                 progressionManager.OnAllCommunitiesCompleted += () => StartCoroutine(PlayFinaleSequence());
             }
@@ -237,6 +247,49 @@ namespace IEEE.Noosphere.Core
             {
                 exhibitionMode.OnInactivityResetTriggered += ResetToAttractMode;
             }
+
+            IslandZone.OnPlayerEntered -= HandleIslandEntered;
+            IslandZone.OnPlayerEntered += HandleIslandEntered;
+        }
+
+        private void OnDestroy()
+        {
+            IslandZone.OnPlayerEntered -= HandleIslandEntered;
+        }
+
+        private string _lastIslandAnnounced;
+
+        private void HandleIslandEntered(string communityId)
+        {
+            progressionManager?.MarkZoneVisited(communityId);
+            if (stateManager == null || stateManager.CurrentState != GameState.Exploring) return;
+            if (communityId == _lastIslandAnnounced) return;
+            _lastIslandAnnounced = communityId;
+
+            var c = destinationManager?.GetCommunity(communityId);
+            if (c == null) return;
+            bool done = progressionManager != null && progressionManager.IsCommunityCompleted(communityId);
+            string status = done ? "Knowledge fragment already restored" : "Find the quiz station by the portal to restore its fragment";
+            audioManager?.PlayClick();
+            uiManager?.ShowToast($"Entering {c.destinationName} • {c.fullName}\n{status}", 4.0f);
+        }
+
+        private void ShowProgressToast(string completedId)
+        {
+            if (progressionManager == null) return;
+            int done = progressionManager.CompletedCommunityCount;
+            int total = progressionManager.TotalRequiredCommunities;
+            var c = destinationManager?.GetCommunity(completedId);
+            string name = c != null ? c.shortName : completedId;
+            if (done >= total)
+            {
+                uiManager?.ShowToast($"{name} fragment restored • {done}/{total} • The Knowledge Core is awakening!", 4.0f);
+                return;
+            }
+            string next = null;
+            foreach (var id in ProgressionManager.RequiredCommunityIds)
+                if (!progressionManager.IsCommunityCompleted(id)) { next = id; break; }
+            uiManager?.ShowToast($"{name} knowledge fragment sent to the Core • {done}/{total} • Next: {next}", 4.5f);
         }
 
         private void Update()
@@ -396,12 +449,14 @@ namespace IEEE.Noosphere.Core
         private IEnumerator PlayFinaleSequence()
         {
             _isPlayingCinematic = true;
-            audioManager?.PlayFinale();
-            knowledgeCore?.TriggerFinaleOverdrive();
             stateManager?.SetState(GameState.Finale);
-
             if (attractCamPoint != null && attractLookTarget != null)
                 cameraManager?.FocusOn(attractCamPoint.position + Vector3.up * 4f, attractLookTarget.position);
+            // Let the last knowledge fragment reach the globe before the overdrive
+            yield return new WaitForSecondsRealtime(KnowledgeCoreController.FragmentFlightSeconds + 0.2f);
+            audioManager?.PlayFinale();
+            knowledgeCore?.TriggerFinaleOverdrive();
+
 
             yield return new WaitForSecondsRealtime(5.0f);
 
@@ -414,6 +469,7 @@ namespace IEEE.Noosphere.Core
         {
             StopAllCoroutines();
             _isPlayingCinematic = false;
+            _lastIslandAnnounced = null;
 
             scoreManager?.ResetSession();
             badgeManager?.ResetSession();

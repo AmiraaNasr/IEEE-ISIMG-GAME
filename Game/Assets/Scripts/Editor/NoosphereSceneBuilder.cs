@@ -100,9 +100,10 @@ namespace IEEE.Noosphere.Editor
             }
         };
 
-        private const float TerraceZ = 31.0f;                 // Knowledge Core terrace center (world z)
-        private const float CoreCenterZ = TerraceZ + 1.5f;    // Knowledge Core world z
-        private const float CoreSphereDrop = 4.0f;            // lowers the globe so it is visible without looking up
+        // Layout constants live in NoosphereWorldLayout (shared with the runtime fix-up pass)
+        private const float TerraceZ = NoosphereWorldLayout.TerraceZ;
+        private const float CoreCenterZ = NoosphereWorldLayout.CoreCenterZ;
+        private const float CoreSphereDrop = NoosphereWorldLayout.CoreSphereDrop;
 
         public static void BuildMainScene(string scenePath)
         {
@@ -171,6 +172,9 @@ namespace IEEE.Noosphere.Editor
             // UI & EventSystem
             var uiManager = BuildCanvasUI(portalWorldPositions);
             bootstrap.uiManager = uiManager;
+
+            // Bake layout + colliders + island zones exactly as the runtime pass applies them
+            NoosphereWorldLayout.Apply(coreController, bootstrap.attractLookTarget);
 
             EditorSceneManager.SaveScene(scene, scenePath);
             Debug.Log($"[NoosphereSceneBuilder] Saved redesigned scene to {scenePath}");
@@ -387,7 +391,7 @@ namespace IEEE.Noosphere.Editor
 
             // Elevated Knowledge Core Sanctuary Terrace (y = 1.60). Kept well behind the RAS/IAS quiz
             // stations (they sit near z ~ 20, x ~ +-6.5) so the player can walk up to them at ground level.
-            const float TerraceScale = 0.75f;              // deck radius = 14.5 * scale ~ 10.9 m
+            const float TerraceScale = NoosphereWorldLayout.TerraceScale;              // deck radius = 14.5 * scale ~ 10.9 m
             float terraceFrontZ = TerraceZ - 14.5f * TerraceScale * 0.98f;
 
             // Grand Central Staircase: 12 m run, 1.60 m rise, ending flush with the terrace front edge.
