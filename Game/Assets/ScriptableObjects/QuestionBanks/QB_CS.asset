@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3147caf5c7f40984f902e20431021383, type: 3}
+  m_Name: QB_CS
+  m_EditorClassIdentifier: IEEE.Noosphere.Runtime::IEEE.Noosphere.Quiz.QuestionBankAsset
+  communityId: CS
+  communityTitle: Computer Society
+  categoryType: Technical Chapter
+  questions:
+  - id: CS_01
+    communityId: CS
+    questionText: What is an algorithm in computer science?
+    options:
+    - A clear step-by-step procedure for solving a problem or task
+    - A type of plastic keyboard cover
+    - A backup battery for a laptop
+    - A physical cable connecting a mouse
+    correctAnswerIndex: 0
+    explanation: An algorithm is a well-defined sequence of steps that takes inputs
+      and produces a desired output.
+    difficulty: Beginner
+    hint: Think of a precise recipe that a computer can follow.
+    visualReference: FloatingCodePanels
+    sourceNote: General computer science definition
+    validationStatus: Verified
+  - id: CS_02
+    communityId: CS
+    questionText: Why do software engineers perform software testing?
+    options:
+    - To discover bugs early and verify the program behaves correctly
+    - To make source code files heavier on disk
+    - To turn off the computer monitor faster
+    - To delete user documentation
+    correctAnswerIndex: 0
+    explanation: Software testing checks correctness, reliability, and edge cases
+      before users ever encounter problems.
+    difficulty: Beginner
+    hint: Testing makes sure the software works safely as intended.
+    visualReference: DevWorkstation
+    sourceNote: General software engineering practice
+    validationStatus: Verified
+  - id: CS_03
+    communityId: CS
+    questionText: What is the main purpose of cybersecurity?
+    options:
+    - Protecting systems, networks, and data from unauthorized access or attacks
+    - Making web pages load with larger fonts
+    - Painting server racks bright neon blue
+    - Reducing the size of a computer mouse
+    correctAnswerIndex: 0
+    explanation: Cybersecurity combines practices and technologies to safeguard digital
+      infrastructure and sensitive information.
+    difficulty: Beginner
+    hint: Think about digital locks, encryption, and defending networks.
+    visualReference: CyberSecurityArch
+    sourceNote: General cybersecurity definition
+    validationStatus: Verified
+  - id: CS_04
+    communityId: CS
+    questionText: What is a database used for?
+    options:
+    - Storing, organizing, and retrieving structured information efficiently
+    - Cooling down a processor with liquid nitrogen
+    - Generating radio waves for FM stations
+    - Drawing physical blueprints on paper
+    correctAnswerIndex: 0
+    explanation: Databases allow applications to safely store large collections of
+      records and query them in milliseconds.
+    difficulty: Beginner
+    hint: Every app that remembers accounts or scores relies on structured storage.
+    visualReference: ServerTowers
+    sourceNote: General computing systems definition
+    validationStatus: Verified
+  - id: CS_05
+    communityId: CS
+    questionText: What helps two separate software applications communicate cleanly?
+    options:
+    - An API (Application Programming Interface)
+    - A cardboard shipping box
+    - A desk lamp
+    - A paper stapler
+    correctAnswerIndex: 0
+    explanation: An API defines standard requests and responses so different programs
+      and services can exchange data reliably.
+    difficulty: Beginner
+    hint: It stands for Application Programming Interface.
+    visualReference: DataNetworkConduits
+    sourceNote: General software architecture definition
+    validationStatus: Verified
+  - id: CS_06
+    communityId: CS
+    questionText: What does version control (like Git) allow developers to do?
+    options:
+    - Track code changes over time and collaborate without losing work
+    - Increase monitor refresh rate to 240 Hz
+    - Automatically clean dust from fans
+    - Charge smartphones wirelessly
+    correctAnswerIndex: 0
+    explanation: Version control records every change, supports branching, and enables
+      teams to merge features safely.
+    difficulty: Beginner
+    hint: Think of a time machine and collaboration hub for source code.
+    visualReference: DevWorkstation
+    sourceNote: General software engineering practice
+    validationStatus: Verified
+  - id: CS_07
+    communityId: CS
+    questionText: What is cloud computing?
+    options:
+    - Delivering servers, storage, and software services on demand over a network
+    - Forecasting rainfall with a barometer
+    - Installing extra fans inside a single USB drive
+    - Writing code only during cloudy weather
+    correctAnswerIndex: 0
+    explanation: Cloud computing gives organizations flexible access to remote compute
+      power and storage without managing every physical machine locally.
+    difficulty: Beginner
+    hint: Applications run on remote data-center servers instead of just one local
+      PC.
+    visualReference: ServerTowers
+    sourceNote: General computing systems definition
+    validationStatus: Verified
+  - id: CS_08
+    communityId: CS
+    questionText: What role does encryption play when data travels across a network?
+    options:
+    - It scrambles data so only authorized parties with the key can read it
+    - It doubles the physical length of Ethernet cables
+    - It converts text into louder audio tones
+    - It disables password logins permanently
+    correctAnswerIndex: 0
+    explanation: Encryption protects confidentiality so intercepted network traffic
+      cannot be understood without the decryption key.
+    difficulty: Beginner
+    hint: It keeps private messages unreadable to eavesdroppers.
+    visualReference: CyberSecurityArch
+    sourceNote: General cybersecurity concept
+    validationStatus: Verified
+  - id: CS_09
+    communityId: CS
+    questionText: How is CS (Computer Society) classified in IEEE ISIMG Student Branch?
+    options:
+    - One of the four Technical Chapters
+    - An Affinity Group
+    - A campus sports club
+    - A building maintenance team
+    correctAnswerIndex: 0
+    explanation: The Computer Society (CS) is one of the four Technical Chapters
+      of IEEE ISIMG Student Branch.
+    difficulty: Beginner
+    hint: CIS, CS, RAS, and IAS are Technical Chapters.
+    visualReference: CSPortalBeacon
+    sourceNote: Verified IEEE ISIMG SB structure
+    validationStatus: Verified
+  - id: CS_10
+    communityId: CS
+    questionText: What is an operating system's primary responsibility?
+    options:
+    - Managing computer hardware resources and running applications smoothly
+    - Designing logos in vector illustration software
+    - Manufacturing silicon wafers inside a cleanroom
+    - Translating paper books into Braille automatically
+    correctAnswerIndex: 0
+    explanation: The operating system coordinates CPU time, memory, storage, and
+      input/output devices for all software.
+    difficulty: Beginner
+    hint: Windows, Linux, and macOS are examples of this core software layer.
+    visualReference: FloatingCodePanels
+    sourceNote: General computer science definition
+    validationStatus: Verified

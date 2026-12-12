@@ -1,0 +1,74 @@
+{
+  "studentBranchName": "IEEE ISIMG Student Branch",
+  "foundingDate": "23 December 2023",
+  "eventName": "TSYP 14",
+  "technicalChapters": [
+    {
+      "id": "CIS",
+      "shortName": "CIS",
+      "fullName": "Computational Intelligence Society",
+      "category": "Technical Chapter",
+      "destinationName": "CIS Island",
+      "summary": "Explores artificial intelligence, machine learning, neural networks, optimization, and intelligent decision systems.",
+      "badgeId": "BADGE_CIS",
+      "badgeName": "AI Explorer"
+    },
+    {
+      "id": "CS",
+      "shortName": "CS",
+      "fullName": "Computer Society",
+      "category": "Technical Chapter",
+      "destinationName": "CS Digital City",
+      "summary": "Covers software engineering, algorithms, databases, cybersecurity, cloud computing, and connected digital infrastructure.",
+      "badgeId": "BADGE_CS",
+      "badgeName": "Digital Thinker"
+    },
+    {
+      "id": "RAS",
+      "shortName": "RAS",
+      "fullName": "Robotics and Automation Society",
+      "category": "Technical Chapter",
+      "destinationName": "RAS Robotics Laboratory",
+      "summary": "Focuses on robotics, sensors, actuators, autonomous navigation, control feedback, and intelligent automation.",
+      "badgeId": "BADGE_RAS",
+      "badgeName": "Robotics Pioneer"
+    },
+    {
+      "id": "IAS",
+      "shortName": "IAS",
+      "fullName": "Industry Applications Society",
+      "category": "Technical Chapter",
+      "destinationName": "IAS Smart Industry",
+      "summary": "Bridges engineering theory with smart manufacturing, PLCs, predictive maintenance, digital twins, and industrial energy systems.",
+      "badgeId": "BADGE_IAS",
+      "badgeName": "Industry Innovator"
+    }
+  ],
+  "affinityGroups": [
+    {
+      "id": "WIE",
+      "shortName": "WIE",
+      "fullName": "Women in Engineering",
+      "category": "Affinity Group",
+      "destinationName": "WIE Innovation Garden",
+      "summary": "Promotes women in engineering and STEM, fostering mentorship, diversity, leadership, and inclusive innovation.",
+      "badgeId": "BADGE_WIE",
+      "badgeName": "Engineering Leader"
+    },
+    {
+      "id": "SIGHT",
+      "shortName": "SIGHT",
+      "fullName": "Special Interest Group on Humanitarian Technology",
+      "category": "Affinity Group",
+      "destinationName": "SIGHT Humanitarian City",
+      "summary": "Applies sustainable engineering, clean energy, accessible design, and smart health tools to solve real humanitarian needs.",
+      "badgeId": "BADGE_SIGHT",
+      "badgeName": "Humanitarian Innovator"
+    }
+  ],
+  "editableLocalFields": {
+    "branchMottoLocal": "To be validated by IEEE ISIMG SB — Add official ISIMG SB local welcome note if desired.",
+    "upcomingActivitiesNote": "To be validated by IEEE ISIMG SB — Meet our members at the TSYP 14 booth to learn about workshops and activities.",
+    "contactHandle": "To be validated by IEEE ISIMG SB — Official registration / social handle."
+  }
+}

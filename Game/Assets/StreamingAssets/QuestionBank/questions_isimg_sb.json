@@ -1,0 +1,133 @@
+{
+  "communityId": "ISIMG_SB",
+  "communityTitle": "IEEE ISIMG Student Branch",
+  "categoryType": "Student Branch Identity & History",
+  "questions": [
+    {
+      "id": "SB_01",
+      "communityId": "ISIMG_SB",
+      "questionText": "When was IEEE ISIMG Student Branch established?",
+      "options": [
+        "23 December 2023",
+        "15 March 2018",
+        "10 July 2020",
+        "01 January 2025"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "IEEE ISIMG Student Branch was officially founded on 23 December 2023.",
+      "difficulty": "Beginner",
+      "hint": "Look at the founding monument displayed right inside the Welcome Pavilion!",
+      "visualReference": "WelcomePavilionMonument",
+      "sourceNote": "Verified IEEE ISIMG Student Branch founding date",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SB_02",
+      "communityId": "ISIMG_SB",
+      "questionText": "What is IEEE?",
+      "options": [
+        "The world's largest technical professional organization dedicated to advancing technology for humanity",
+        "A private video game streaming platform",
+        "A single local computer repair store",
+        "A commercial airline alliance"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "IEEE (Institute of Electrical and Electronics Engineers) unites engineers, scientists, and students worldwide to advance technology for humanity.",
+      "difficulty": "Beginner",
+      "hint": "Its mission focuses on advancing technology for the benefit of humanity.",
+      "visualReference": "WelcomePavilionWall",
+      "sourceNote": "Verified IEEE official description",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SB_03",
+      "communityId": "ISIMG_SB",
+      "questionText": "What is an IEEE Student Branch?",
+      "options": [
+        "A student-led local IEEE community at a university or institute offering technical, professional, and collaborative growth",
+        "A corporate warehouse for storing routers",
+        "An online banking service",
+        "A mandatory final exam"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "An IEEE Student Branch empowers university students to organize technical workshops, projects, networking, and community impact.",
+      "difficulty": "Beginner",
+      "hint": "It connects students on campus with the global IEEE network.",
+      "visualReference": "WelcomePavilionWall",
+      "sourceNote": "Verified IEEE Student Branch definition",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SB_04",
+      "communityId": "ISIMG_SB",
+      "questionText": "How many Technical Chapters and Affinity Groups form IEEE ISIMG Student Branch?",
+      "options": [
+        "4 Technical Chapters and 2 Affinity Groups",
+        "6 Technical Chapters and 0 Affinity Groups",
+        "2 Technical Chapters and 4 Affinity Groups",
+        "3 Technical Chapters and 3 Affinity Groups"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "IEEE ISIMG Student Branch comprises four Technical Chapters (CIS, CS, RAS, IAS) and two Affinity Groups (WIE, SIGHT).",
+      "difficulty": "Beginner",
+      "hint": "Count the four technical societies plus WIE and SIGHT.",
+      "visualReference": "CommunityOverviewBoard",
+      "sourceNote": "Verified IEEE ISIMG SB structure",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SB_05",
+      "communityId": "ISIMG_SB",
+      "questionText": "Which pair lists ONLY the Affinity Groups of IEEE ISIMG Student Branch?",
+      "options": [
+        "WIE and SIGHT",
+        "CIS and CS",
+        "RAS and IAS",
+        "CS and WIE"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "WIE (Women in Engineering) and SIGHT (Special Interest Group on Humanitarian Technology) are Affinity Groups, while CIS, CS, RAS, and IAS are Technical Chapters.",
+      "difficulty": "Beginner",
+      "hint": "Technical Chapters focus on specific technical domains; Affinity Groups focus on cross-cutting community missions.",
+      "visualReference": "CommunityOverviewBoard",
+      "sourceNote": "Verified IEEE ISIMG SB structure",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SB_06",
+      "communityId": "ISIMG_SB",
+      "questionText": "Which four societies are the Technical Chapters of IEEE ISIMG Student Branch?",
+      "options": [
+        "CIS, CS, RAS, and IAS",
+        "WIE, SIGHT, CIS, and CS",
+        "RAS, IAS, WIE, and SIGHT",
+        "CS, WIE, SIGHT, and IAS"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The four Technical Chapters are Computational Intelligence Society (CIS), Computer Society (CS), Robotics and Automation Society (RAS), and Industry Applications Society (IAS).",
+      "difficulty": "Beginner",
+      "hint": "Exclude the two Affinity Groups (WIE and SIGHT).",
+      "visualReference": "CommunityOverviewBoard",
+      "sourceNote": "Verified IEEE ISIMG SB structure",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SB_07",
+      "communityId": "ISIMG_SB",
+      "questionText": "What core idea unites all six communities inside IEEE ISIMG Noosphere?",
+      "options": [
+        "Different disciplines, one connected community, one shared future",
+        "Each discipline works completely alone without sharing ideas",
+        "Only software students are welcome to collaborate",
+        "Technology should remain separate from society"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "By uniting AI, computing, robotics, industry, inclusive leadership, and humanitarian impact, students create stronger innovation together.",
+      "difficulty": "Beginner",
+      "hint": "Remember the central motto of The Noosphere!",
+      "visualReference": "WelcomePavilionMonument",
+      "sourceNote": "Verified project core message",
+      "validationStatus": "Verified"
+    }
+  ]
+}

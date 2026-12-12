@@ -1,0 +1,15 @@
+{
+  "inactivityTimeoutSeconds": 120,
+  "enableAutoInactivityReset": true,
+  "questionsPerStationVisit": 3,
+  "pointsPerCorrectAnswer": 100,
+  "firstTryBonusPoints": 50,
+  "explorationPointsPerZone": 50,
+  "communityCompletionPoints": 250,
+  "targetWidth": 1920,
+  "targetHeight": 1080,
+  "fullscreen": true,
+  "defaultQualityPreset": 2,
+  "defaultLanguage": "en",
+  "showDebugFps": false
+}

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0,1367329">
+  <test-suite type="TestSuite" id="1000" name="IEEE ISIMG NOOSPHERE" fullname="IEEE ISIMG NOOSPHERE" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.136733" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1009" name="IEEE.Noosphere.Tests.EditMode.dll" fullname="C:/Users/Void/Documents/IEEE Game/IEEE_NOOSPHERE/Game/Library/ScriptAssemblies/IEEE.Noosphere.Tests.EditMode.dll" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.123535" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5092" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1010" name="IEEE" fullname="IEEE" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.122641" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1011" name="Noosphere" fullname="IEEE.Noosphere" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.122036" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1012" name="Tests" fullname="IEEE.Noosphere.Tests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.121362" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="NoosphereCoreTests" fullname="IEEE.Noosphere.Tests.NoosphereCoreTests" classname="IEEE.Noosphere.Tests.NoosphereCoreTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.119421" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1006" name="Localization_LoadsEnglishWithCoreKeys" fullname="IEEE.Noosphere.Tests.NoosphereCoreTests.Localization_LoadsEnglishWithCoreKeys" methodname="Localization_LoadsEnglishWithCoreKeys" classname="IEEE.Noosphere.Tests.NoosphereCoreTests" runstate="Runnable" seed="1274023691" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.017315" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1008" name="OfficialLogoFiles_ExistInBrandingFolder" fullname="IEEE.Noosphere.Tests.NoosphereCoreTests.OfficialLogoFiles_ExistInBrandingFolder" methodname="OfficialLogoFiles_ExistInBrandingFolder" classname="IEEE.Noosphere.Tests.NoosphereCoreTests" runstate="Runnable" seed="402774191" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.000839" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="OrganizationStructure_DistinguishesTechnicalChaptersAndAffinityGroups" fullname="IEEE.Noosphere.Tests.NoosphereCoreTests.OrganizationStructure_DistinguishesTechnicalChaptersAndAffinityGroups" methodname="OrganizationStructure_DistinguishesTechnicalChaptersAndAffinityGroups" classname="IEEE.Noosphere.Tests.NoosphereCoreTests" runstate="Runnable" seed="488343112" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.008324" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="ProgressionScoreAndBadges_UnlockAllSevenAndTriggerFinaleAtSix" fullname="IEEE.Noosphere.Tests.NoosphereCoreTests.ProgressionScoreAndBadges_UnlockAllSevenAndTriggerFinaleAtSix" methodname="ProgressionScoreAndBadges_UnlockAllSevenAndTriggerFinaleAtSix" classname="IEEE.Noosphere.Tests.NoosphereCoreTests" runstate="Runnable" seed="1827078436" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.004410" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="QuestionBank_LoadsAllSevenCollections_WithMinimumCountsAndValidIndices" fullname="IEEE.Noosphere.Tests.NoosphereCoreTests.QuestionBank_LoadsAllSevenCollections_WithMinimumCountsAndValidIndices" methodname="QuestionBank_LoadsAllSevenCollections_WithMinimumCountsAndValidIndices" classname="IEEE.Noosphere.Tests.NoosphereCoreTests" runstate="Runnable" seed="1620933487" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.027975" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="QuestionDatabase_DrawQuestions_AvoidsDuplicatesInSession" fullname="IEEE.Noosphere.Tests.NoosphereCoreTests.QuestionDatabase_DrawQuestions_AvoidsDuplicatesInSession" methodname="QuestionDatabase_DrawQuestions_AvoidsDuplicatesInSession" classname="IEEE.Noosphere.Tests.NoosphereCoreTests" runstate="Runnable" seed="1352864333" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.023631" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="QuestionDatabase_DrawQuestions_RandomizesOptionsAndPreservesCorrectAnswer" fullname="IEEE.Noosphere.Tests.NoosphereCoreTests.QuestionDatabase_DrawQuestions_RandomizesOptionsAndPreservesCorrectAnswer" methodname="QuestionDatabase_DrawQuestions_RandomizesOptionsAndPreservesCorrectAnswer" classname="IEEE.Noosphere.Tests.NoosphereCoreTests" runstate="Runnable" seed="1527522749" result="Passed" start-time="2026-12-12 09:05:50Z" end-time="2026-12-12 09:05:50Z" duration="0.015706" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Void/AppData/LocalLow/IEEE ISIMG Student Branch/IEEE ISIMG NOOSPHERE\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

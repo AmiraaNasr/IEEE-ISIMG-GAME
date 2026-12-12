@@ -1,0 +1,187 @@
+{
+  "communityId": "SIGHT",
+  "communityTitle": "Special Interest Group on Humanitarian Technology",
+  "categoryType": "Affinity Group",
+  "questions": [
+    {
+      "id": "SIGHT_01",
+      "communityId": "SIGHT",
+      "questionText": "What does IEEE SIGHT stand for?",
+      "options": [
+        "Special Interest Group on Humanitarian Technology",
+        "System Integration for Graphics and High-speed Telemetry",
+        "Solar Industrial Grid Heat Transfer",
+        "Student Institute of General Hardware Testing"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "IEEE SIGHT stands for Special Interest Group on Humanitarian Technology, focusing on applying engineering for sustainable human impact.",
+      "difficulty": "Beginner",
+      "hint": "The H and T stand for Humanitarian Technology.",
+      "visualReference": "SIGHTPortalBeacon",
+      "sourceNote": "Verified IEEE SIGHT definition",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SIGHT_02",
+      "communityId": "SIGHT",
+      "questionText": "In IEEE ISIMG Student Branch, how is SIGHT classified?",
+      "options": [
+        "As an Affinity Group",
+        "As a Technical Chapter",
+        "As an accounting department",
+        "As an external shipping company"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "SIGHT is one of the two Affinity Groups of IEEE ISIMG Student Branch, alongside WIE.",
+      "difficulty": "Beginner",
+      "hint": "IEEE ISIMG SB has four Technical Chapters and two Affinity Groups.",
+      "visualReference": "SIGHTPortalBeacon",
+      "sourceNote": "Verified IEEE ISIMG SB structure",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SIGHT_03",
+      "communityId": "SIGHT",
+      "questionText": "What is humanitarian technology?",
+      "options": [
+        "Applying engineering and science to solve pressing social, health, energy, or community challenges",
+        "Building luxury gadgets without considering real needs",
+        "Replacing community clinics with billboards",
+        "Keeping research locked away from public benefit"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Humanitarian technology partners with local communities to build practical, sustainable solutions that improve quality of life.",
+      "difficulty": "Beginner",
+      "hint": "Technology centered on helping people and communities thrive.",
+      "visualReference": "HealthcareKiosk",
+      "sourceNote": "General IEEE SIGHT mission definition",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SIGHT_04",
+      "communityId": "SIGHT",
+      "questionText": "Why is accessibility a key priority in human-centered engineering?",
+      "options": [
+        "So people of all abilities can use buildings, tools, and digital services independently",
+        "Because only athletes use public infrastructure",
+        "To make interfaces harder to read",
+        "To restrict technology to one age group"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Accessible design—like ramps, clear audio/visual cues, and assistive tech—removes barriers for everyone.",
+      "difficulty": "Beginner",
+      "hint": "Think about designing spaces and tools that exclude no one.",
+      "visualReference": "AccessibleHub",
+      "sourceNote": "General accessibility engineering principle",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SIGHT_05",
+      "communityId": "SIGHT",
+      "questionText": "Scenario: A rural clinic faces frequent power outages. Which engineering solution best supports reliable healthcare?",
+      "options": [
+        "A solar microgrid with battery backup sized for critical medical refrigerators and lighting",
+        "Removing all refrigerators from the clinic",
+        "Installing decorative neon signs with no backup battery",
+        "Cutting off internet and phone lines permanently"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Clean renewable solar energy paired with battery storage keeps vaccines cool and medical equipment powered reliably.",
+      "difficulty": "Beginner",
+      "hint": "Look for a sustainable, reliable energy solution for critical clinic equipment.",
+      "visualReference": "RenewableSolarArray",
+      "sourceNote": "General humanitarian engineering scenario",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SIGHT_06",
+      "communityId": "SIGHT",
+      "questionText": "Scenario: A community wants a low-cost water quality monitoring tool. What should engineers do first?",
+      "options": [
+        "Collaborate with local residents to understand their real needs, resources, and maintenance conditions",
+        "Ship complex equipment that nobody locally can maintain or understand",
+        "Skip field testing entirely",
+        "Ignore local climate and water conditions"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Sustainable humanitarian projects co-design with the community so solutions remain usable, maintainable, and effective long-term.",
+      "difficulty": "Beginner",
+      "hint": "Human-centered engineering starts by listening to the community.",
+      "visualReference": "ConnectedCommunityPlaza",
+      "sourceNote": "General community co-design principle",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SIGHT_07",
+      "communityId": "SIGHT",
+      "questionText": "How can engineering support underserved communities in education?",
+      "options": [
+        "Through low-power offline learning hubs, accessible interfaces, and reliable connectivity",
+        "By requiring expensive proprietary hardware for basic reading",
+        "By turning off public libraries",
+        "By locking educational material behind high fees"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Offline-capable learning stations and accessible tools expand educational opportunities even where internet is limited.",
+      "difficulty": "Beginner",
+      "hint": "Think about practical technology that works even with limited infrastructure.",
+      "visualReference": "AccessibleHub",
+      "sourceNote": "General humanitarian technology application",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SIGHT_08",
+      "communityId": "SIGHT",
+      "questionText": "Why is sustainability important when deploying a humanitarian tech solution?",
+      "options": [
+        "It ensures the community can operate, repair, and benefit from the system for years",
+        "It guarantees the device stops working after one week",
+        "It uses single-use non-recyclable parts wherever possible",
+        "It prevents local training"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Durable materials, local repairability, and clean energy ensure lasting positive impact rather than abandoned prototypes.",
+      "difficulty": "Beginner",
+      "hint": "Lasting impact requires local maintainability and resource efficiency.",
+      "visualReference": "RenewableSolarArray",
+      "sourceNote": "General sustainable engineering principle",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SIGHT_09",
+      "communityId": "SIGHT",
+      "questionText": "How can smart healthcare technology aid remote regions?",
+      "options": [
+        "Enabling portable diagnostics and tele-consultation with specialists",
+        "Replacing clean drinking water with smartphones",
+        "Preventing doctors from reading patient records",
+        "Increasing travel distance for basic checkups"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Portable sensors and telemedicine extend specialist guidance to communities far from major hospitals.",
+      "difficulty": "Beginner",
+      "hint": "Think about bringing diagnostic support closer to people.",
+      "visualReference": "HealthcareKiosk",
+      "sourceNote": "General digital health concept",
+      "validationStatus": "Verified"
+    },
+    {
+      "id": "SIGHT_10",
+      "communityId": "SIGHT",
+      "questionText": "Which motto best reflects IEEE's broader vision behind SIGHT?",
+      "options": [
+        "Advancing technology for the benefit of humanity",
+        "Keeping engineering isolated from society",
+        "Optimizing only for short-term novelty",
+        "Avoiding interdisciplinary teamwork"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "IEEE's mission is advancing technology for humanity—a vision SIGHT brings directly to community challenges.",
+      "difficulty": "Beginner",
+      "hint": "Remember IEEE's core tagline about technology and humanity.",
+      "visualReference": "ConnectedCommunityPlaza",
+      "sourceNote": "Verified IEEE mission tagline",
+      "validationStatus": "Verified"
+    }
+  ]
+}

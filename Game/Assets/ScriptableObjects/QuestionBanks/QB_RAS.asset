@@ -1,0 +1,182 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3147caf5c7f40984f902e20431021383, type: 3}
+  m_Name: QB_RAS
+  m_EditorClassIdentifier: IEEE.Noosphere.Runtime::IEEE.Noosphere.Quiz.QuestionBankAsset
+  communityId: RAS
+  communityTitle: Robotics and Automation Society
+  categoryType: Technical Chapter
+  questions:
+  - id: RAS_01
+    communityId: RAS
+    questionText: What makes a machine a robot rather than a simple manual tool?
+    options:
+    - It can sense its environment, process information, and act autonomously or
+      semi-autonomously
+    - It is painted bright metallic silver
+    - It uses at least four rubber wheels
+    - It makes loud beeping noises continuously
+    correctAnswerIndex: 0
+    explanation: Robots combine sensing, computation, and physical actuation to perform
+      tasks in the real world.
+    difficulty: Beginner
+    hint: 'Remember the classic loop: Sense -> Think -> Act.'
+    visualReference: RoboticArmStation
+    sourceNote: General robotics definition
+    validationStatus: Verified
+  - id: RAS_02
+    communityId: RAS
+    questionText: What is the role of a sensor on an autonomous robot?
+    options:
+    - Detecting physical properties such as distance, light, temperature, or motion
+    - Decorating the robot chassis with stickers
+    - Storing spare screws inside the frame
+    - Replacing the robot's main battery
+    correctAnswerIndex: 0
+    explanation: Sensors convert physical measurements from the environment into
+      electrical or digital signals the robot controller can read.
+    difficulty: Beginner
+    hint: Sensors act like the robot's eyes, ears, and sense of touch.
+    visualReference: SensorArrayRig
+    sourceNote: General robotics definition
+    validationStatus: Verified
+  - id: RAS_03
+    communityId: RAS
+    questionText: Why is feedback essential in a robot control system?
+    options:
+    - It lets the controller compare actual motion with the target and correct errors
+    - It permanently turns off all motors after one second
+    - It removes the need for gears and joints
+    - It converts metal arms into plastic
+    correctAnswerIndex: 0
+    explanation: Closed-loop feedback continually measures output and adjusts commands
+      so movements stay accurate despite disturbances.
+    difficulty: Beginner
+    hint: How does a robotic arm know it actually reached the right angle?
+    visualReference: ControlConsole
+    sourceNote: General control systems theory
+    validationStatus: Verified
+  - id: RAS_04
+    communityId: RAS
+    questionText: Which component physically produces motion in a robotic arm?
+    options:
+    - An actuator (such as an electric motor or servo)
+    - A static steel bolt
+    - A cooling vent cover
+    - A printed instruction manual
+    correctAnswerIndex: 0
+    explanation: Actuators convert electrical, hydraulic, or pneumatic energy into
+      controlled mechanical movement.
+    difficulty: Beginner
+    hint: Motors and servos are the 'muscles' of a robot.
+    visualReference: RoboticArmStation
+    sourceNote: General robotics hardware concept
+    validationStatus: Verified
+  - id: RAS_05
+    communityId: RAS
+    questionText: Which sensor is commonly used by mobile robots to map distances
+      in 360 degrees?
+    options:
+    - LiDAR (Light Detection and Ranging)
+    - A mercury barometer
+    - An audio cassette tape
+    - A mechanical stopwatch
+    correctAnswerIndex: 0
+    explanation: LiDAR measures laser reflection times to create precise 2D or 3D
+      distance maps for obstacle avoidance and navigation.
+    difficulty: Beginner
+    hint: It uses pulsed laser light to measure range.
+    visualReference: AutonomousRover
+    sourceNote: General mobile robotics concept
+    validationStatus: Verified
+  - id: RAS_06
+    communityId: RAS
+    questionText: What is automation?
+    options:
+    - Using technology and control logic so processes run with minimal human intervention
+    - Writing every calculation down on paper by hand
+    - Disconnecting all factory machines from power
+    - Replacing electric motors with wooden cranks
+    correctAnswerIndex: 0
+    explanation: Automation executes repetitive, hazardous, or high-precision tasks
+      consistently using programmed control systems.
+    difficulty: Beginner
+    hint: Think of systems that operate reliably on their own once configured.
+    visualReference: AutomationTrack
+    sourceNote: General automation definition
+    validationStatus: Verified
+  - id: RAS_07
+    communityId: RAS
+    questionText: A rover detects an obstacle 30 cm ahead on its path. What should
+      its navigation loop do?
+    options:
+    - Slow down or stop and compute a safe detour around the obstacle
+    - Accelerate blindly toward the obstacle
+    - Disable its distance sensors immediately
+    - Spin its camera away from the path
+    correctAnswerIndex: 0
+    explanation: Safe autonomous navigation uses sensor readings to trigger collision
+      avoidance and replan a clear trajectory.
+    difficulty: Beginner
+    hint: Safety and obstacle avoidance come first in robot navigation.
+    visualReference: AutonomousRover
+    sourceNote: General autonomous navigation logic
+    validationStatus: Verified
+  - id: RAS_08
+    communityId: RAS
+    questionText: What does RAS stand for in IEEE ISIMG Student Branch?
+    options:
+    - Robotics and Automation Society
+    - Radio and Astronomy Syndicate
+    - Regional Architecture Service
+    - Renewable Agriculture System
+    correctAnswerIndex: 0
+    explanation: RAS stands for Robotics and Automation Society, one of the four
+      Technical Chapters at IEEE ISIMG Student Branch.
+    difficulty: Beginner
+    hint: You are standing inside the Robotics Laboratory!
+    visualReference: RASPortalBeacon
+    sourceNote: Verified IEEE ISIMG SB community name
+    validationStatus: Verified
+  - id: RAS_09
+    communityId: RAS
+    questionText: What does 'degrees of freedom' describe in a robotic arm?
+    options:
+    - The number of independent movements or joints the arm can control
+    - The battery voltage inside the power supply
+    - The room temperature inside the laboratory
+    - The weight of the shipping crate
+    correctAnswerIndex: 0
+    explanation: Each independent joint axis adds a degree of freedom, expanding
+      the angles and positions the gripper can reach.
+    difficulty: Intermediate
+    hint: More independent joints give the arm more flexibility in 3D space.
+    visualReference: RoboticArmStation
+    sourceNote: General robotics kinematics definition
+    validationStatus: Verified
+  - id: RAS_10
+    communityId: RAS
+    questionText: Why do robotics engineers test robots in 3D simulation before physical
+      deployment?
+    options:
+    - To catch bugs safely, iterate rapidly, and avoid damaging expensive hardware
+    - Because physical robots cannot use electricity
+    - To avoid using sensors in the real world
+    - Because simulation prints real metal parts automatically
+    correctAnswerIndex: 0
+    explanation: Simulators let teams test control algorithms and edge cases safely
+      before running on real motors and mechanics.
+    difficulty: Beginner
+    hint: Testing in software prevents costly physical crashes.
+    visualReference: ControlConsole
+    sourceNote: General robotics engineering practice
+    validationStatus: Verified

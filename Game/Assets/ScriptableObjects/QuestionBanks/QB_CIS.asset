@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3147caf5c7f40984f902e20431021383, type: 3}
+  m_Name: QB_CIS
+  m_EditorClassIdentifier: IEEE.Noosphere.Runtime::IEEE.Noosphere.Quiz.QuestionBankAsset
+  communityId: CIS
+  communityTitle: Computational Intelligence Society
+  categoryType: Technical Chapter
+  questions:
+  - id: CIS_01
+    communityId: CIS
+    questionText: What is the main goal of machine learning?
+    options:
+    - Enabling computers to learn patterns from data without explicit step-by-step
+      rules
+    - Replacing every screen with a mechanical printer
+    - Deleting unused cables from a data center
+    - Turning off internet routers automatically
+    correctAnswerIndex: 0
+    explanation: Machine learning algorithms learn patterns from examples and data
+      so they can make predictions or decisions on new inputs.
+    difficulty: Beginner
+    hint: Think about how a system improves by studying many examples.
+    visualReference: NeuralNetworkHologram
+    sourceNote: General computational intelligence definition
+    validationStatus: Verified
+  - id: CIS_02
+    communityId: CIS
+    questionText: What inspired the design of artificial neural networks?
+    options:
+    - The connected neurons inside a biological brain
+    - The gears inside an analog wristwatch
+    - Water pipes inside a city plumbing system
+    - Solar panels on a spacecraft wing
+    correctAnswerIndex: 0
+    explanation: Artificial neural networks are inspired by biological brains, passing
+      weighted signals between layers of interconnected nodes.
+    difficulty: Beginner
+    hint: Look at the word 'neural' in neural network.
+    visualReference: DigitalBrainSculpture
+    sourceNote: General AI / neural network concept
+    validationStatus: Verified
+  - id: CIS_03
+    communityId: CIS
+    questionText: Which of these is a real-world example of artificial intelligence?
+    options:
+    - A medical system helping doctors spot anomalies in X-ray scans
+    - A wooden bookshelf holding engineering textbooks
+    - A manual light switch on a classroom wall
+    - A paper notebook with handwritten notes
+    correctAnswerIndex: 0
+    explanation: AI image analysis helps clinicians detect patterns in medical imaging
+      quickly and accurately.
+    difficulty: Beginner
+    hint: Look for a system that analyzes complex data and assists human decisions.
+    visualReference: DataVisualizationWall
+    sourceNote: General AI applications
+    validationStatus: Verified
+  - id: CIS_04
+    communityId: CIS
+    questionText: What does 'training' mean when building an AI model?
+    options:
+    - Feeding examples so the model adjusts internal parameters to reduce errors
+    - Running physical wires between two separate buildings
+    - Increasing screen brightness on a laptop
+    - Formatting a USB flash drive
+    correctAnswerIndex: 0
+    explanation: During training, a model compares its predictions with known answers
+      and adjusts its weights to become more accurate.
+    difficulty: Beginner
+    hint: Just like practice, the model learns by checking mistakes on examples.
+    visualReference: MLTrainingCluster
+    sourceNote: General machine learning concept
+    validationStatus: Verified
+  - id: CIS_05
+    communityId: CIS
+    questionText: What problem does optimization solve in computational intelligence?
+    options:
+    - Finding the best solution among many possible choices under constraints
+    - Changing a keyboard layout from QWERTY to AZERTY
+    - Printing a black-and-white photograph in color
+    - Measuring the weight of a steel beam
+    correctAnswerIndex: 0
+    explanation: Optimization algorithms search efficiently for the best route, schedule,
+      or design while respecting real-world limits.
+    difficulty: Beginner
+    hint: Think of finding the shortest delivery route or lowest energy cost.
+    visualReference: OptimizationGraph
+    sourceNote: General computational intelligence concept
+    validationStatus: Verified
+  - id: CIS_06
+    communityId: CIS
+    questionText: What is Natural Language Processing (NLP)?
+    options:
+    - Technology that helps computers understand and generate human language
+    - A tool for painting 3D models by hand
+    - A battery charger for electric bicycles
+    - A cooling fan inside a desktop tower
+    correctAnswerIndex: 0
+    explanation: NLP enables voice assistants, translation tools, and text analysis
+      by teaching machines to work with human speech and writing.
+    difficulty: Beginner
+    hint: Here, 'natural language' means everyday human speech and text.
+    visualReference: AIHologramCore
+    sourceNote: General AI subfield definition
+    validationStatus: Verified
+  - id: CIS_07
+    communityId: CIS
+    questionText: Why is diverse, high-quality training data important for AI systems?
+    options:
+    - It helps the model stay accurate and fair across different real-world cases
+    - It makes the computer monitor physically larger
+    - It eliminates the need for electricity
+    - It prevents keyboards from wearing out
+    correctAnswerIndex: 0
+    explanation: Biased or incomplete data produces biased predictions; representative
+      data makes intelligent systems more reliable and fair.
+    difficulty: Beginner
+    hint: An AI is only as reliable as the examples it learns from.
+    visualReference: DataVisualizationWall
+    sourceNote: General responsible AI principles
+    validationStatus: Verified
+  - id: CIS_08
+    communityId: CIS
+    questionText: In IEEE ISIMG Student Branch, what kind of community is CIS?
+    options:
+    - A Technical Chapter focused on computational intelligence and AI
+    - An Affinity Group dedicated only to sports tournaments
+    - A university cafeteria committee
+    - A hardware repair store
+    correctAnswerIndex: 0
+    explanation: CIS (Computational Intelligence Society) is one of the four Technical
+      Chapters of IEEE ISIMG Student Branch.
+    difficulty: Beginner
+    hint: IEEE ISIMG SB has four Technical Chapters and two Affinity Groups.
+    visualReference: CISPortalBeacon
+    sourceNote: Verified IEEE ISIMG SB structure
+    validationStatus: Verified
+  - id: CIS_09
+    communityId: CIS
+    questionText: What does computer vision allow an intelligent system to do?
+    options:
+    - Interpret and recognize objects inside images or video
+    - Play loud music without speakers
+    - Increase Wi-Fi antenna height
+    - Heat water inside a laboratory
+    correctAnswerIndex: 0
+    explanation: Computer vision extracts meaningful information from visual inputs,
+      powering traffic cameras, quality inspection, and accessibility tools.
+    difficulty: Beginner
+    hint: Think about giving machines the ability to 'see' and understand pictures.
+    visualReference: NeuralNetworkHologram
+    sourceNote: General AI / computer vision definition
+    validationStatus: Verified
+  - id: CIS_10
+    communityId: CIS
+    questionText: Which type of machine learning uses labeled input-output examples?
+    options:
+    - Supervised learning
+    - Manual soldering
+    - Magnetic storage
+    - Thermal insulation
+    correctAnswerIndex: 0
+    explanation: In supervised learning, each training example includes a correct
+      label that guides the model as it learns.
+    difficulty: Intermediate
+    hint: A 'teacher' or label supervises the learning process.
+    visualReference: MLTrainingCluster
+    sourceNote: General machine learning taxonomy
+    validationStatus: Verified

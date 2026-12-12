@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3147caf5c7f40984f902e20431021383, type: 3}
+  m_Name: QB_WIE
+  m_EditorClassIdentifier: IEEE.Noosphere.Runtime::IEEE.Noosphere.Quiz.QuestionBankAsset
+  communityId: WIE
+  communityTitle: Women in Engineering
+  categoryType: Affinity Group
+  questions:
+  - id: WIE_01
+    communityId: WIE
+    questionText: What does IEEE WIE stand for?
+    options:
+    - Women in Engineering
+    - Wireless Internet Equipment
+    - World Industrial Energy
+    - Web Interface Engine
+    correctAnswerIndex: 0
+    explanation: IEEE WIE stands for Women in Engineering, a global IEEE community
+      dedicated to promoting women engineers and inspiring girls into STEM.
+    difficulty: Beginner
+    hint: Look at the initials W-I-E in the Innovation Garden.
+    visualReference: WIEHelixSculpture
+    sourceNote: Verified IEEE WIE definition
+    validationStatus: Verified
+  - id: WIE_02
+    communityId: WIE
+    questionText: Inside IEEE ISIMG Student Branch, how is WIE classified?
+    options:
+    - As an Affinity Group
+    - As a Technical Chapter
+    - As a hardware manufacturing plant
+    - As an exam grading board
+    correctAnswerIndex: 0
+    explanation: WIE and SIGHT are the two Affinity Groups of IEEE ISIMG Student
+      Branch, distinct from the four Technical Chapters.
+    difficulty: Beginner
+    hint: IEEE ISIMG SB has four Technical Chapters and two Affinity Groups.
+    visualReference: WIEPortalBeacon
+    sourceNote: Verified IEEE ISIMG SB structure
+    validationStatus: Verified
+  - id: WIE_03
+    communityId: WIE
+    questionText: What is an IEEE Affinity Group?
+    options:
+    - A community connecting IEEE members around shared professional or mission interests
+      across disciplines
+    - A single programming language compiler
+    - A private server cabinet
+    - A closed group restricted to one engineering topic only
+    correctAnswerIndex: 0
+    explanation: Affinity Groups unite members across technical fields around shared
+      goals such as leadership, diversity, or humanitarian impact.
+    difficulty: Beginner
+    hint: Unlike a single-topic Technical Chapter, it brings people together across
+      all disciplines.
+    visualReference: LeadershipStation
+    sourceNote: Verified IEEE organization concept
+    validationStatus: Verified
+  - id: WIE_04
+    communityId: WIE
+    questionText: Why is diversity important in engineering teams?
+    options:
+    - Diverse perspectives spark better problem-solving, creativity, and solutions
+      for everyone
+    - It forces every team member to use the exact same idea
+    - It slows down scientific discovery intentionally
+    - It eliminates the need for teamwork
+    correctAnswerIndex: 0
+    explanation: Engineering serves all of society; teams with diverse backgrounds
+      spot blind spots and design more inclusive innovations.
+    difficulty: Beginner
+    hint: Different viewpoints lead to stronger and more thoughtful designs.
+    visualReference: CollaborativeLounge
+    sourceNote: General inclusive engineering principle
+    validationStatus: Verified
+  - id: WIE_05
+    communityId: WIE
+    questionText: How does mentorship support future engineers?
+    options:
+    - Experienced peers and professionals share guidance, confidence, and career
+      insights
+    - Mentors complete every exam on behalf of students
+    - Mentorship discourages asking questions
+    - It isolates students from collaborative projects
+    correctAnswerIndex: 0
+    explanation: Mentorship helps emerging engineers navigate technical challenges,
+      build leadership skills, and feel welcomed in STEM.
+    difficulty: Beginner
+    hint: Think about learning from someone who walked a similar path.
+    visualReference: LeadershipStation
+    sourceNote: General mentorship principle
+    validationStatus: Verified
+  - id: WIE_06
+    communityId: WIE
+    questionText: What can inclusive innovation achieve?
+    options:
+    - Technologies that work reliably and fairly for a broader range of people
+    - Products designed for only a tiny group while ignoring others
+    - Software with no user interface at all
+    - Hardware that cannot be repaired
+    correctAnswerIndex: 0
+    explanation: Inclusive innovation considers varied human needs from the start,
+      resulting in safer, more useful products for society.
+    difficulty: Beginner
+    hint: Inclusion widens who benefits from technology.
+    visualReference: WIEHelixSculpture
+    sourceNote: General inclusive design concept
+    validationStatus: Verified
+  - id: WIE_07
+    communityId: WIE
+    questionText: Who can participate in and support IEEE WIE activities and mission?
+    options:
+    - All IEEE members and allies committed to advancing women in engineering
+    - Only retired aerospace mechanics
+    - Only people who never use computers
+    - Only full-time factory managers
+    correctAnswerIndex: 0
+    explanation: WIE thrives on collaboration among women engineers, students, mentors,
+      and allies across every engineering discipline.
+    difficulty: Beginner
+    hint: Inclusive communities welcome allies and collaborators across disciplines.
+    visualReference: CollaborativeLounge
+    sourceNote: Verified IEEE WIE inclusivity principle
+    validationStatus: Verified
+  - id: WIE_08
+    communityId: WIE
+    questionText: Why are visible role models valuable for students considering engineering?
+    options:
+    - They show students that people like them can thrive, lead, and innovate in
+      STEM
+    - They replace all university laboratories
+    - They prevent teams from sharing credit
+    - They make technical standards unnecessary
+    correctAnswerIndex: 0
+    explanation: Seeing diverse leaders and engineers inspires confidence and encourages
+      young students to pursue technical careers.
+    difficulty: Beginner
+    hint: Representation helps people imagine themselves succeeding in the field.
+    visualReference: InspirationalArch
+    sourceNote: General STEM education principle
+    validationStatus: Verified
+  - id: WIE_09
+    communityId: WIE
+    questionText: What is a core benefit of leadership workshops in a student affinity
+      group?
+    options:
+    - Building communication, teamwork, project planning, and confidence alongside
+      technical study
+    - Discouraging collaboration between departments
+    - Removing all hands-on projects
+    - Limiting students to silent individual work
+    correctAnswerIndex: 0
+    explanation: Strong technical ideas succeed when paired with leadership, clear
+      communication, and collaborative teamwork.
+    difficulty: Beginner
+    hint: Engineers lead teams and projects, not just equations.
+    visualReference: LeadershipStation
+    sourceNote: General student leadership development
+    validationStatus: Verified
+  - id: WIE_10
+    communityId: WIE
+    questionText: How does WIE connect with Technical Chapters like CIS, CS, RAS,
+      and IAS?
+    options:
+    - By collaborating across all technical fields to empower members and build inclusive
+      projects
+    - By competing to shut down technical workshops
+    - By operating completely outside IEEE
+    - By banning cross-disciplinary events
+    correctAnswerIndex: 0
+    explanation: Affinity groups complement technical chapters, uniting students
+      from AI, computing, robotics, and industry around shared growth.
+    difficulty: Beginner
+    hint: 'Remember The Noosphere message: different disciplines, one connected community.'
+    visualReference: WIEPortalBeacon
+    sourceNote: Verified IEEE SB collaboration structure
+    validationStatus: Verified

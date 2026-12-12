@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 09:06:21Z" end-time="2026-12-12 09:06:22Z" duration="1,1607687">
+  <test-suite type="TestSuite" id="1011" name="IEEE ISIMG NOOSPHERE" fullname="IEEE ISIMG NOOSPHERE" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 09:06:21Z" end-time="2026-12-12 09:06:22Z" duration="1.160769" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1003" name="IEEE.Noosphere.Tests.PlayMode.dll" fullname="C:/Users/Void/Documents/IEEE Game/IEEE_NOOSPHERE/Game/Library/ScriptAssemblies/IEEE.Noosphere.Tests.PlayMode.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 09:06:21Z" end-time="2026-12-12 09:06:22Z" duration="1.150892" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16520" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1004" name="IEEE" fullname="IEEE" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 09:06:21Z" end-time="2026-12-12 09:06:22Z" duration="1.150107" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1005" name="Noosphere" fullname="IEEE.Noosphere" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 09:06:21Z" end-time="2026-12-12 09:06:22Z" duration="1.149746" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1006" name="Tests" fullname="IEEE.Noosphere.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 09:06:21Z" end-time="2026-12-12 09:06:22Z" duration="1.149421" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1007" name="PlayMode" fullname="IEEE.Noosphere.Tests.PlayMode" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 09:06:21Z" end-time="2026-12-12 09:06:22Z" duration="1.149073" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="NoospherePlayModeTests" fullname="IEEE.Noosphere.Tests.PlayMode.NoospherePlayModeTests" classname="IEEE.Noosphere.Tests.PlayMode.NoospherePlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 09:06:21Z" end-time="2026-12-12 09:06:22Z" duration="1.147659" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="FullVisitorJourney_RunsCleanlyFromAttractToFinaleAndReset" fullname="IEEE.Noosphere.Tests.PlayMode.NoospherePlayModeTests.FullVisitorJourney_RunsCleanlyFromAttractToFinaleAndReset" methodname="FullVisitorJourney_RunsCleanlyFromAttractToFinaleAndReset" classname="IEEE.Noosphere.Tests.PlayMode.NoospherePlayModeTests" runstate="Runnable" seed="492009693" result="Passed" start-time="2026-12-12 09:06:21Z" end-time="2026-12-12 09:06:22Z" duration="1.131818" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Void/AppData/LocalLow/IEEE ISIMG Student Branch/IEEE ISIMG NOOSPHERE\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,184 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3147caf5c7f40984f902e20431021383, type: 3}
+  m_Name: QB_IAS
+  m_EditorClassIdentifier: IEEE.Noosphere.Runtime::IEEE.Noosphere.Quiz.QuestionBankAsset
+  communityId: IAS
+  communityTitle: Industry Applications Society
+  categoryType: Technical Chapter
+  questions:
+  - id: IAS_01
+    communityId: IAS
+    questionText: What does IAS stand for in IEEE?
+    options:
+    - Industry Applications Society
+    - International Audio Studio
+    - Internet Access Standard
+    - Integrated Aircraft Squadron
+    correctAnswerIndex: 0
+    explanation: IAS is the IEEE Industry Applications Society, bridging engineering
+      innovation with real-world industrial and commercial systems.
+    difficulty: Beginner
+    hint: Look around this smart factory dedicated to industrial engineering.
+    visualReference: IASPortalBeacon
+    sourceNote: Verified IEEE society name
+    validationStatus: Verified
+  - id: IAS_02
+    communityId: IAS
+    questionText: What is a PLC in industrial automation?
+    options:
+    - A Programmable Logic Controller built for rugged, real-time factory control
+    - A Portable Laptop Charger for office meetings
+    - A Paper Label Cutter used in shipping rooms
+    - A Public Library Catalog terminal
+    correctAnswerIndex: 0
+    explanation: A PLC is an industrial computer engineered to read sensors and control
+      conveyors, valves, and assembly machines reliably.
+    difficulty: Beginner
+    hint: It stands for Programmable Logic Controller.
+    visualReference: ControlRoomConsole
+    sourceNote: General industrial automation definition
+    validationStatus: Verified
+  - id: IAS_03
+    communityId: IAS
+    questionText: What is a 'digital twin' in a smart factory?
+    options:
+    - A live virtual model of a physical machine or production line fed by real-time
+      data
+    - Two identical paper invoices printed side by side
+    - A spare tire mounted on a forklift
+    - A backup keyboard kept in a drawer
+    correctAnswerIndex: 0
+    explanation: A digital twin mirrors physical equipment in software so engineers
+      can monitor status, simulate changes, and spot bottlenecks.
+    difficulty: Beginner
+    hint: Think of a real-time virtual mirror of physical factory equipment.
+    visualReference: DigitalTwinHologram
+    sourceNote: General Industry 4.0 concept
+    validationStatus: Verified
+  - id: IAS_04
+    communityId: IAS
+    questionText: What is predictive maintenance?
+    options:
+    - Using sensor data to detect wear early and service machines before they break
+      down
+    - Waiting until a motor catches fire before inspecting it
+    - Turning off the entire factory every Monday morning
+    - Replacing brand-new machines every single day
+    correctAnswerIndex: 0
+    explanation: Predictive maintenance monitors vibration, temperature, and current
+      to prevent unplanned downtime and reduce repair costs.
+    difficulty: Beginner
+    hint: It predicts equipment issues before an actual failure halts production.
+    visualReference: SmartConveyorLine
+    sourceNote: General industrial reliability concept
+    validationStatus: Verified
+  - id: IAS_05
+    communityId: IAS
+    questionText: 'Decision Challenge: A conveyor motor shows rising vibration and
+      heat on the dashboard. What is the smartest action?'
+    options:
+    - Schedule immediate preventive inspection and balance the load before a failure
+      occurs
+    - Ignore the warning and raise conveyor speed to maximum
+    - Unplug the dashboard monitor so the warning disappears
+    - Turn off all factory safety lights
+    correctAnswerIndex: 0
+    explanation: Acting early on telemetry prevents catastrophic breakdown, protects
+      worker safety, and keeps production efficient.
+    difficulty: Beginner
+    hint: Smart industry uses live data to act proactively, not ignore alarms.
+    visualReference: EnergyDashboard
+    sourceNote: General industrial decision scenario
+    validationStatus: Verified
+  - id: IAS_06
+    communityId: IAS
+    questionText: 'Decision Challenge: Energy meters show peak power waste during
+      idle conveyor shifts. How can you optimize the line?'
+    options:
+    - Add presence sensors so conveyor sections enter low-power standby when empty
+    - Run every machine at 100% speed even when no items are present
+    - Remove all electricity meters from the wall
+    - Open all refrigerator doors in the facility
+    correctAnswerIndex: 0
+    explanation: Demand-driven standby cuts wasted energy, lowers operating costs,
+      and reduces environmental footprint.
+    difficulty: Beginner
+    hint: Match machine energy consumption to actual production demand.
+    visualReference: SmartConveyorLine
+    sourceNote: General industrial energy efficiency scenario
+    validationStatus: Verified
+  - id: IAS_07
+    communityId: IAS
+    questionText: How does real-time industrial data improve manufacturing quality?
+    options:
+    - By spotting defects and process drift immediately instead of hours later
+    - By making packaging boxes heavier
+    - By hiding production metrics from engineers
+    - By stopping all communication between stations
+    correctAnswerIndex: 0
+    explanation: Continuous monitoring detects out-of-tolerance parts right away,
+      minimizing scrap and keeping output consistent.
+    difficulty: Beginner
+    hint: Faster visibility means fewer defective products.
+    visualReference: EnergyDashboard
+    sourceNote: General smart manufacturing concept
+    validationStatus: Verified
+  - id: IAS_08
+    communityId: IAS
+    questionText: What is industrial automation primarily designed to enhance?
+    options:
+    - Safety, precision, repeatability, and energy efficiency in production
+    - Manual paperwork inside filing cabinets
+    - Unpredictable machine speeds
+    - Noise levels on the factory floor
+    correctAnswerIndex: 0
+    explanation: Industrial automation handles dangerous or repetitive tasks accurately
+      while monitoring energy and safety.
+    difficulty: Beginner
+    hint: Think about what makes modern factories safer and more reliable.
+    visualReference: IndustrialRobotCell
+    sourceNote: General industrial engineering concept
+    validationStatus: Verified
+  - id: IAS_09
+    communityId: IAS
+    questionText: Why are emergency stop systems and safety interlocks mandatory
+      on automated lines?
+    options:
+    - To protect human operators immediately if an unsafe condition arises
+    - To speed up the conveyor beyond safe limits
+    - To erase production logs automatically
+    - To decorate the control cabinet
+    correctAnswerIndex: 0
+    explanation: Human safety is the highest priority in industrial design; fail-safe
+      stops isolate energy rapidly during hazards.
+    difficulty: Beginner
+    hint: Safety always comes before speed in industry.
+    visualReference: ControlRoomConsole
+    sourceNote: General industrial safety standard principle
+    validationStatus: Verified
+  - id: IAS_10
+    communityId: IAS
+    questionText: In IEEE ISIMG Student Branch, how is IAS categorized?
+    options:
+    - A Technical Chapter
+    - An Affinity Group
+    - An external commercial vendor
+    - A student housing office
+    correctAnswerIndex: 0
+    explanation: IAS (Industry Applications Society) is one of the four Technical
+      Chapters of IEEE ISIMG Student Branch.
+    difficulty: Beginner
+    hint: The four Technical Chapters are CIS, CS, RAS, and IAS.
+    visualReference: IASPortalBeacon
+    sourceNote: Verified IEEE ISIMG SB structure
+    validationStatus: Verified
