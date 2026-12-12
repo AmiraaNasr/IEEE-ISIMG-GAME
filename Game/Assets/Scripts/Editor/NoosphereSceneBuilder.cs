@@ -100,6 +100,9 @@ namespace IEEE.Noosphere.Editor
             }
         };
 
+        private const float TerraceZ = 31.0f;                 // Knowledge Core terrace center (world z)
+        private const float CoreCenterZ = TerraceZ + 1.5f;    // Knowledge Core world z
+
         public static void BuildMainScene(string scenePath)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(Application.dataPath, "..", scenePath)));
@@ -154,7 +157,7 @@ namespace IEEE.Noosphere.Editor
 
             var attractTarget = new GameObject("AttractLookTarget");
             attractTarget.transform.SetParent(worldRoot.transform);
-            attractTarget.transform.position = new Vector3(0f, 6.2f, 14.0f);
+            attractTarget.transform.position = new Vector3(0f, 6.2f, 19.0f);
             bootstrap.attractLookTarget = attractTarget.transform;
 
             // Player & Camera
@@ -381,21 +384,33 @@ namespace IEEE.Noosphere.Editor
             // Backup crisp flat collider matching plaza center
             AddFlatPlatformCollider(hubGo.transform, "HubFloorCollider", Vector3.zero, 68f, 1f, 68f);
 
-            // Grand Central Staircase (z = -2 to z = +10, y = 0 to y = 1.60)
+            // Elevated Knowledge Core Sanctuary Terrace (y = 1.60). Kept well behind the RAS/IAS quiz
+            // stations (they sit near z ~ 20, x ~ +-6.5) so the player can walk up to them at ground level.
+            const float TerraceScale = 0.75f;              // deck radius = 14.5 * scale ~ 10.9 m
+            float terraceFrontZ = TerraceZ - 14.5f * TerraceScale * 0.98f;
+
+            // Grand Central Staircase: 12 m run, 1.60 m rise, ending flush with the terrace front edge.
+            // The FBX ascends toward -Z once imported (Blender +Y -> Unity -Z), so it is turned 180 deg
+            // to ascend toward +Z like the ramp collider below.
+            const float StairRun = 12.0f;
+            const float StairRise = 1.60f;
+            float stairCenterZ = terraceFrontZ + 0.2f - StairRun * 0.5f;
             var stairPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/GrandStaircase.fbx");
             if (stairPrefab != null)
             {
                 var stairGo = (GameObject)PrefabUtility.InstantiatePrefab(stairPrefab, hubGo.transform);
                 stairGo.name = "GrandStaircase";
-                stairGo.transform.position = new Vector3(0f, 0f, 4.0f);
+                stairGo.transform.position = new Vector3(0f, 0f, stairCenterZ);
+                stairGo.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
                 ApplyNoosphereMaterials(stairGo);
             }
-            // Smooth ramp collider over the staircase so robot climbs effortlessly
+            // Smooth ramp collider over the staircase so robot climbs effortlessly.
+            // Raised by half a step so feet stay within +-6 cm of the visible treads.
             var rampGo = new GameObject("StairRampCollider");
             rampGo.transform.SetParent(hubGo.transform);
-            float slopeDeg = Mathf.Atan2(1.60f, 12.0f) * Mathf.Rad2Deg;
-            float rampLen = Mathf.Sqrt(12.0f * 12.0f + 1.60f * 1.60f);
-            rampGo.transform.position = new Vector3(0f, 0.80f - 0.15f, 4.0f);
+            float slopeDeg = Mathf.Atan2(StairRise, StairRun) * Mathf.Rad2Deg;
+            float rampLen = Mathf.Sqrt(StairRun * StairRun + StairRise * StairRise);
+            rampGo.transform.position = new Vector3(0f, StairRise * 0.5f - 0.15f + 0.06f, stairCenterZ);
             rampGo.transform.rotation = Quaternion.Euler(-slopeDeg, 0f, 0f);
             var rampCol = rampGo.AddComponent<BoxCollider>();
             rampCol.size = new Vector3(9.0f, 0.30f, rampLen + 0.4f);
@@ -405,28 +420,28 @@ namespace IEEE.Noosphere.Editor
             {
                 var wallColGo = new GameObject(side < 0 ? "StairRailCol_L" : "StairRailCol_R");
                 wallColGo.transform.SetParent(hubGo.transform);
-                wallColGo.transform.position = new Vector3(side * 4.7f, 1.3f, 4.0f);
+                wallColGo.transform.position = new Vector3(side * 4.7f, 1.3f, stairCenterZ);
                 wallColGo.transform.rotation = Quaternion.Euler(-slopeDeg, 0f, 0f);
                 wallColGo.AddComponent<BoxCollider>().size = new Vector3(0.45f, 1.4f, rampLen);
             }
 
-            // Elevated Knowledge Core Sanctuary Terrace (y = 1.60, z = 22.0)
             if (platPrefab != null)
             {
                 var terrace = (GameObject)PrefabUtility.InstantiatePrefab(platPrefab, hubGo.transform);
                 terrace.name = "KnowledgeCoreTerrace";
-                terrace.transform.position = new Vector3(0f, 1.60f, 22.0f);
-                terrace.transform.localScale = new Vector3(0.84f, 0.8f, 0.84f);
+                terrace.transform.position = new Vector3(0f, 1.60f, TerraceZ);
+                terrace.transform.localScale = new Vector3(TerraceScale, 0.8f, TerraceScale);
                 ApplyNoosphereMaterials(terrace, true);
                 var deck = FindDeepChild(terrace.transform, "PlatformDeck");
                 if (deck != null) deck.gameObject.AddComponent<MeshCollider>().convex = true;
             }
-            AddFlatPlatformCollider(hubGo.transform, "TerraceFloorCollider", new Vector3(0f, 1.60f, 22.0f), 22f, 1f, 22f);
+            // Inscribed square (side < R * sqrt2) so no invisible ledge sticks out past the round deck
+            AddFlatPlatformCollider(hubGo.transform, "TerraceFloorCollider", new Vector3(0f, 1.60f, TerraceZ), 15f, 1f, 15f);
 
             // The Knowledge Core
             var coreGo = new GameObject("TheKnowledgeCore");
             coreGo.transform.SetParent(hubGo.transform);
-            coreGo.transform.position = new Vector3(0f, 1.60f, 23.5f);
+            coreGo.transform.position = new Vector3(0f, 1.60f, CoreCenterZ);
             var controller = CoreControllerFromModel(coreGo);
 
             // Official IEEE ISIMG SB Logo + NOOSPHERE title displayed cleanly in front of the Knowledge Core lattice
@@ -441,7 +456,7 @@ namespace IEEE.Noosphere.Editor
 
             // Core Interactive Terminal neatly on right side of upper terrace (leaving center staircase vista open)
             var termGo = InstantiateFbx("Assets/Models/QuizStation.fbx", hubGo.transform, "CoreTerminalStation",
-                new Vector3(5.2f, 1.60f, 13.8f), Quaternion.Euler(0f, -145f, 0f));
+                new Vector3(4.8f, 1.60f, TerraceZ - 7.4f), Quaternion.Euler(0f, -145f, 0f));
             if (termGo != null)
             {
                 var station = termGo.AddComponent<DestinationStation>();
@@ -725,7 +740,7 @@ namespace IEEE.Noosphere.Editor
                 }
 
                 // Energy Conduit from Portal top to Knowledge Core
-                CreateConduitLink(parent, coreCtrl, s.id, portalPos + Vector3.up * 5.8f, new Vector3(0f, 12.2f, 23.5f), s.color);
+                CreateConduitLink(parent, coreCtrl, s.id, portalPos + Vector3.up * 5.8f, new Vector3(0f, 12.2f, CoreCenterZ), s.color);
                 CreateAmbientParticles(destGo.transform, new Vector3(0f, 4f, 0f), 10f, s.color);
             }
 
