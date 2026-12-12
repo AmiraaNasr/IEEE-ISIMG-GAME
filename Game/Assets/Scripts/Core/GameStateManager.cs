@@ -19,11 +19,29 @@ namespace IEEE.Noosphere.Core
             PreviousState = CurrentState;
             CurrentState = newState;
 
-            bool freePlay = CurrentState == GameState.Exploring;
-            Cursor.visible = !freePlay;
-            Cursor.lockState = freePlay ? CursorLockMode.Locked : CursorLockMode.None;
+            ApplyCursorState(false);
 
             OnStateChanged?.Invoke(PreviousState, CurrentState);
+        }
+
+        private void ApplyCursorState(bool forceRelock)
+        {
+            bool freePlay = CurrentState == GameState.Exploring;
+            Cursor.visible = !freePlay;
+            if (freePlay && forceRelock) Cursor.lockState = CursorLockMode.None; // toggle forces OS re-lock
+            Cursor.lockState = freePlay ? CursorLockMode.Locked : CursorLockMode.None;
+        }
+
+        // Alt-tab, OS popups or focus loss drop the cursor lock and mouse look dies silently. Re-assert it.
+        private void Update()
+        {
+            if (CurrentState == GameState.Exploring && Cursor.lockState != CursorLockMode.Locked)
+                ApplyCursorState(false);
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (hasFocus) ApplyCursorState(true);
         }
 
         public bool IsPlayerControlActive => CurrentState == GameState.Exploring;

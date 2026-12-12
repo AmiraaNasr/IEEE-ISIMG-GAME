@@ -26,7 +26,8 @@ namespace IEEE.Noosphere.Player
         public event Action OnAnyActivity;
 
         private InputAction _moveAction;
-        private InputAction _lookAction;
+        private InputAction _lookPadAction;
+        private InputAction _lookMouseAction;
         private InputAction _zoomAction;
         private InputAction _sprintAction;
         private InputAction _interactAction;
@@ -56,9 +57,11 @@ namespace IEEE.Noosphere.Player
                 .With("Left", "<Keyboard>/leftArrow")
                 .With("Right", "<Keyboard>/rightArrow");
 
-            _lookAction = new InputAction("Look", InputActionType.Value);
-            _lookAction.AddBinding("<Gamepad>/rightStick").WithProcessor("stickDeadzone");
-            _lookAction.AddBinding("<Mouse>/delta");
+            // Separate actions: one shared action lets a drifting stick win conflict resolution and mute the mouse.
+            _lookPadAction = new InputAction("LookPad", InputActionType.Value);
+            _lookPadAction.AddBinding("<Gamepad>/rightStick").WithProcessor("stickDeadzone");
+            _lookMouseAction = new InputAction("LookMouse", InputActionType.Value);
+            _lookMouseAction.AddBinding("<Mouse>/delta");
 
             _zoomAction = new InputAction("Zoom", InputActionType.Value);
             _zoomAction.AddBinding("<Mouse>/scroll/y");
@@ -103,7 +106,8 @@ namespace IEEE.Noosphere.Player
         private void OnEnable()
         {
             _moveAction?.Enable();
-            _lookAction?.Enable();
+            _lookPadAction?.Enable();
+            _lookMouseAction?.Enable();
             _zoomAction?.Enable();
             _sprintAction?.Enable();
             _interactAction?.Enable();
@@ -118,7 +122,8 @@ namespace IEEE.Noosphere.Player
         private void OnDisable()
         {
             _moveAction?.Disable();
-            _lookAction?.Disable();
+            _lookPadAction?.Disable();
+            _lookMouseAction?.Disable();
             _zoomAction?.Disable();
             _sprintAction?.Disable();
             _interactAction?.Disable();
@@ -133,37 +138,33 @@ namespace IEEE.Noosphere.Player
         private void Update()
         {
             MoveInput = _moveAction.ReadValue<Vector2>();
-            Vector2 rawLook = _lookAction.ReadValue<Vector2>();
-            bool lookFromGamepad = _lookAction.activeControl?.device is Gamepad;
+            Vector2 padLook = _lookPadAction.ReadValue<Vector2>();
+            Vector2 mouseLook = _lookMouseAction.ReadValue<Vector2>();
 
-            if (lookFromGamepad)
+            Vector2 look = padLook * (135f * Time.unscaledDeltaTime);
+
+            // Mouse look: cursor locked, or any mouse button held (fallback if lock is lost).
+            var mouse = Mouse.current;
+            bool allowMouseLook = Cursor.lockState == CursorLockMode.Locked ||
+                                  (mouse != null && (mouse.rightButton.isPressed || mouse.leftButton.isPressed || mouse.middleButton.isPressed));
+            if (allowMouseLook)
             {
-                LookInput = rawLook * (135f * Time.unscaledDeltaTime);
+                Vector2 clamped = new Vector2(Mathf.Clamp(mouseLook.x, -45f, 45f), Mathf.Clamp(mouseLook.y, -45f, 45f));
+                look += clamped * 0.15f;
             }
-            else
-            {
-                bool allowMouseLook = Cursor.lockState == CursorLockMode.Locked ||
-                                      (Mouse.current != null && Mouse.current.rightButton.isPressed);
-                if (allowMouseLook)
-                {
-                    Vector2 clamped = new Vector2(Mathf.Clamp(rawLook.x, -45f, 45f), Mathf.Clamp(rawLook.y, -45f, 45f));
-                    LookInput = clamped * 0.15f;
-                }
-                else
-                {
-                    LookInput = Vector2.zero;
-                }
-            }
+            LookInput = look;
 
             float rawScroll = _zoomAction != null ? _zoomAction.ReadValue<float>() : 0f;
             ZoomInput = Mathf.Abs(rawScroll) > 0.01f ? Mathf.Sign(rawScroll) : 0f;
             IsSprinting = _sprintAction.IsPressed();
 
-            if (MoveInput.sqrMagnitude > 0.02f || (lookFromGamepad ? rawLook.sqrMagnitude > 0.04f : rawLook.sqrMagnitude > 1.5f))
+            bool padLookActivity = padLook.sqrMagnitude > 0.04f;
+            bool mouseLookActivity = mouseLook.sqrMagnitude > 1.5f;
+            if (MoveInput.sqrMagnitude > 0.02f || padLookActivity || mouseLookActivity)
             {
-                if (_moveAction.activeControl?.device is Gamepad || lookFromGamepad)
+                if (_moveAction.activeControl?.device is Gamepad || padLookActivity)
                     IsUsingGamepad = true;
-                else if (_moveAction.activeControl?.device is Keyboard || _lookAction.activeControl?.device is Mouse)
+                else if (_moveAction.activeControl?.device is Keyboard || mouseLookActivity)
                     IsUsingGamepad = false;
 
                 OnAnyActivity?.Invoke();
