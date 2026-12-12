@@ -406,7 +406,6 @@ namespace IEEE.Noosphere.Editor
                 var stairGo = (GameObject)PrefabUtility.InstantiatePrefab(stairPrefab, hubGo.transform);
                 stairGo.name = "GrandStaircase";
                 stairGo.transform.position = new Vector3(0f, 0f, stairCenterZ);
-                stairGo.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
                 ApplyNoosphereMaterials(stairGo);
             }
             // Smooth ramp collider over the staircase so robot climbs effortlessly.
@@ -435,7 +434,7 @@ namespace IEEE.Noosphere.Editor
                 var terrace = (GameObject)PrefabUtility.InstantiatePrefab(platPrefab, hubGo.transform);
                 terrace.name = "KnowledgeCoreTerrace";
                 terrace.transform.position = new Vector3(0f, 1.60f, TerraceZ);
-                terrace.transform.localScale = new Vector3(TerraceScale, 0.8f, TerraceScale);
+                terrace.transform.localScale = new Vector3(TerraceScale, TerraceScale, 0.8f);
                 ApplyNoosphereMaterials(terrace, true);
                 var deck = FindDeepChild(terrace.transform, "PlatformDeck");
                 if (deck != null) deck.gameObject.AddComponent<MeshCollider>().convex = true;

@@ -24,6 +24,9 @@ namespace IEEE.Noosphere.World
         public static float StairCenterZ => TerraceFrontZ + 0.2f - StairRun * 0.5f;
         public static Vector3 CoreSphereWorld => new Vector3(0f, TerraceY + CoreSphereLocalY, CoreCenterZ);
 
+        // Rotation Unity puts on the root of every Blender FBX in this project (scene file: x = -0.7071, w = 0.7071)
+        private static readonly Quaternion FbxAxisConversion = Quaternion.Euler(-90f, 0f, 0f);
+
         private static readonly string[] SolidSkipTokens = { "Ring", "Arch", "Orbit", "Halo", "Glow", "Beam", "Torus", "Curtain", "Header", "Particle", "Shrub" };
 
         public static void Apply(KnowledgeCoreController core, Transform attractLookTarget)
@@ -42,10 +45,11 @@ namespace IEEE.Noosphere.World
             float slopeDeg = Mathf.Atan2(StairRise, StairRun) * Mathf.Rad2Deg;
             float rampLen = Mathf.Sqrt(StairRun * StairRun + StairRise * StairRise);
 
-            // FBX ascends toward -Z after import (Blender +Y -> Unity -Z): turn it to ascend toward +Z.
+            // Blender FBX roots import with a -90 deg X axis-conversion rotation (local Z = up, local Y = run).
+            // That alone makes the stairs ascend toward -Z; add 180 deg Y so they ascend toward +Z like the ramp.
             var stairs = GameObject.Find("GrandStaircase");
             if (stairs != null)
-                stairs.transform.SetPositionAndRotation(new Vector3(0f, 0f, StairCenterZ), Quaternion.Euler(0f, 180f, 0f));
+                stairs.transform.SetPositionAndRotation(new Vector3(0f, 0f, StairCenterZ), Quaternion.Euler(0f, 180f, 0f) * FbxAxisConversion);
 
             // Smooth ramp; top raised half a step so feet stay within ~6 cm of the visible treads.
             var ramp = GameObject.Find("StairRampCollider");
@@ -75,7 +79,8 @@ namespace IEEE.Noosphere.World
             if (terrace != null)
             {
                 terrace.transform.position = new Vector3(0f, TerraceY, TerraceZ);
-                terrace.transform.localScale = new Vector3(TerraceScale, 0.8f, TerraceScale);
+                // FBX root local axes: X, Y horizontal, Z vertical (see FbxAxisConversion)
+                terrace.transform.localScale = new Vector3(TerraceScale, TerraceScale, 0.8f);
             }
 
             // Inscribed square: no invisible ledge outside the round deck (the deck mesh collider covers the rest)
@@ -85,10 +90,6 @@ namespace IEEE.Noosphere.World
                 floor.transform.position = new Vector3(0f, TerraceY - 0.5f, TerraceZ);
                 GetOrAdd<BoxCollider>(floor).size = new Vector3(15f, 1f, 15f);
             }
-
-            // Plaza deck radius ~37 m: inscribed square backup floor (deck mesh collider covers the rest)
-            var hubFloor = GameObject.Find("HubFloorCollider");
-            if (hubFloor != null) GetOrAdd<BoxCollider>(hubFloor).size = new Vector3(52f, 1f, 52f);
 
             var terminal = GameObject.Find("CoreTerminalStation");
             if (terminal != null) terminal.transform.position = new Vector3(4.8f, TerraceY, TerraceZ - 7.4f);
