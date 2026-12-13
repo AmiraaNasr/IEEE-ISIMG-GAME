@@ -91,6 +91,16 @@ namespace IEEE.Noosphere.World
                 GetOrAdd<BoxCollider>(floor).size = new Vector3(15f, 1f, 15f);
             }
 
+            // Main plaza: a full round deck (radius 14.5 * 2.55 ~ 37 m) under every walkable spot.
+            // FBX root local axes are X, Y horizontal and Z vertical; the old (2.55, 1, 2.55) made an oval
+            // only ~29 m deep, leaving the RAS/IAS portals and stairs over invisible floor.
+            var hub = GameObject.Find("HubIslandPlatform");
+            if (hub != null) hub.transform.localScale = new Vector3(2.55f, 2.55f, 1f);
+
+            // Backup flat floor kept inside the round deck so nothing walkable lies outside the visible plaza
+            var hubFloor = GameObject.Find("HubFloorCollider");
+            if (hubFloor != null) GetOrAdd<BoxCollider>(hubFloor).size = new Vector3(52f, 1f, 52f);
+
             var terminal = GameObject.Find("CoreTerminalStation");
             if (terminal != null) terminal.transform.position = new Vector3(4.8f, TerraceY, TerraceZ - 7.4f);
 

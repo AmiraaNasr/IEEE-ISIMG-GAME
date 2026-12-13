@@ -376,7 +376,7 @@ namespace IEEE.Noosphere.Editor
             {
                 var hubPlat = (GameObject)PrefabUtility.InstantiatePrefab(platPrefab, hubGo.transform);
                 hubPlat.name = "HubIslandPlatform";
-                hubPlat.transform.localScale = new Vector3(2.55f, 1f, 2.55f);
+                hubPlat.transform.localScale = new Vector3(2.55f, 2.55f, 1f); // FBX root: local Z is vertical
                 ApplyNoosphereMaterials(hubPlat, true);
 
                 var deckMesh = FindDeepChild(hubPlat.transform, "PlatformDeck");
