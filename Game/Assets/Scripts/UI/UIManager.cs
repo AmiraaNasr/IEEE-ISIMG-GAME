@@ -306,9 +306,16 @@ namespace IEEE.Noosphere.UI
 
             if (hudControlsGuideText != null && _input != null && _loc != null && _state != null && _state.CurrentState == GameState.Exploring)
             {
+                // 6 lines now (Jump added): shrink to fit the card instead of overflowing
+                if (!hudControlsGuideText.enableAutoSizing)
+                {
+                    hudControlsGuideText.fontSizeMax = hudControlsGuideText.fontSize;
+                    hudControlsGuideText.fontSizeMin = 12f;
+                    hudControlsGuideText.enableAutoSizing = true;
+                }
                 hudControlsGuideText.text = _input.IsUsingGamepad
-                    ? "L-Stick  : Move\nR-Stick  : Look\nA          : Interact\nY          : Map\nStart     : Pause"
-                    : "WASD   : Move\nMouse  : Look\nE          : Interact\nTab      : Map\nEsc      : Pause";
+                    ? "L-Stick  : Move\nR-Stick  : Look\nA          : Interact\nRB        : Jump\nY          : Map\nStart     : Pause"
+                    : "WASD   : Move\nMouse  : Look\nE          : Interact\nSpace   : Jump\nTab      : Map\nEsc      : Pause";
             }
         }
 
@@ -328,7 +335,24 @@ namespace IEEE.Noosphere.UI
                 ? (_loc?.Get("prompt_interact_gamepad") ?? "Press [A] to ")
                 : (_loc?.Get("prompt_interact_keyboard") ?? "Press [E] to ");
             if (interactPromptText != null)
+            {
                 interactPromptText.text = $"{prefix}{target.GetPromptVerb()}\n<size=17><color=#A9D8FF>{target.GetTargetTitle()}</color></size>";
+                FitInteractPromptToText();
+            }
+        }
+
+        // Card grows with the text (long community names wrap to 3-4 lines) instead of letting it spill out
+        private const float PromptMinCardHeight = 76f, PromptMinTextHeight = 58f, PromptPadding = 22f;
+
+        private void FitInteractPromptToText()
+        {
+            var trt = interactPromptText.rectTransform;
+            float width = trt.rect.width > 1f ? trt.rect.width : trt.sizeDelta.x;
+            Vector2 pref = interactPromptText.GetPreferredValues(interactPromptText.text, width, 0f);
+            float textH = Mathf.Max(PromptMinTextHeight, pref.y + 4f);
+            trt.sizeDelta = new Vector2(trt.sizeDelta.x, textH);
+            var card = (RectTransform)interactPromptRoot.transform;
+            card.sizeDelta = new Vector2(card.sizeDelta.x, Mathf.Max(PromptMinCardHeight, textH + PromptPadding));
         }
 
         public void ShowToast(string message, float duration = 3.2f)

@@ -36,14 +36,17 @@ namespace IEEE.Noosphere.World
             float t = Time.time + phaseOffset;
             switch (mode)
             {
+                // Spin/hover are about the WORLD vertical: Blender FBX roots carry a -90 deg X axis conversion,
+                // so their local Y is horizontal and a Space.Self spin made whole landmarks tumble sideways.
                 case MotionMode.RotateY:
-                    transform.Rotate(Vector3.up, speed * Time.deltaTime, Space.Self);
+                    transform.Rotate(Vector3.up, speed * Time.deltaTime, Space.World);
                     break;
                 case MotionMode.RotateZ:
                     transform.Rotate(Vector3.forward, speed * Time.deltaTime, Space.Self);
                     break;
                 case MotionMode.HoverY:
-                    transform.localPosition = _startLocalPos + Vector3.up * (Mathf.Sin(t * speed) * amplitude);
+                    Vector3 upLocal = transform.parent != null ? transform.parent.InverseTransformDirection(Vector3.up) : Vector3.up;
+                    transform.localPosition = _startLocalPos + upLocal * (Mathf.Sin(t * speed) * amplitude);
                     break;
                 case MotionMode.OscillateY:
                     float angle = Mathf.Sin(t * speed) * amplitude;

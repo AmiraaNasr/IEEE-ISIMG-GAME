@@ -17,10 +17,13 @@ namespace IEEE.Noosphere.Player
         [SerializeField] private float deceleration = 18f;
         [SerializeField] private float turnSmoothSpeed = 13f;
         [SerializeField] private float gravity = -26f;
+        // Not serialized: existing scenes would keep 0. 1.15 m clears the 0.55 m planter curbs with margin.
+        private const float JumpHeight = 1.15f;
+        private const float CoyoteTime = 0.12f;
 
         [Header("Safety Respawn")]
         [SerializeField] private float fallThresholdY = -12f;
-        [SerializeField] private Vector3 safeSpawnPosition = new Vector3(0f, 0.05f, -15.8f);
+        [SerializeField] private Vector3 safeSpawnPosition = new Vector3(0f, 0.05f, -15.8f); // fall-recovery spot, open plaza south of the pavilion
         [SerializeField] private LayerMask groundMask = ~0;
 
         private CharacterController _cc;
@@ -37,6 +40,8 @@ namespace IEEE.Noosphere.Player
         private bool _wasGrounded;
         private float _stepSmoothOffset; // visual-only offset that eases out CharacterController step pops
         private float _avatarBaseLocalY;
+        private float _lastGroundedTime;
+        private bool _airborne;
 
         // Procedural avatar parts from ExplorerAvatar.fbx
         private Transform _avatarRoot;
@@ -190,7 +195,17 @@ namespace IEEE.Noosphere.Player
 
             // Ground stickiness for slopes and staircases
             bool nearGround = _cc.isGrounded || (_wasGrounded && _verticalVelocity <= 0f && CheckGroundWithin(_cc.stepOffset + 0.12f));
-            if (nearGround && _verticalVelocity < 0f)
+            if (nearGround) _lastGroundedTime = Time.time;
+
+            bool jumpPressed = _canMove && _input != null && _input.ConsumeJump();
+            if (jumpPressed && Time.time - _lastGroundedTime <= CoyoteTime && _verticalVelocity <= 0.01f)
+            {
+                // v = sqrt(2 g h) reaches exactly JumpHeight
+                _verticalVelocity = Mathf.Sqrt(2f * JumpHeight * -gravity);
+                _lastGroundedTime = -10f;
+                _wasGrounded = false;
+            }
+            else if (nearGround && _verticalVelocity < 0f)
                 _verticalVelocity = -4.0f;
             else
                 _verticalVelocity += gravity * Time.deltaTime;
@@ -198,8 +213,11 @@ namespace IEEE.Noosphere.Player
             Vector3 velocity = moveDir * _currentSpeed + Vector3.up * _verticalVelocity;
             float yBefore = transform.position.y;
             bool groundedBefore = _wasGrounded;
-            _cc.Move(velocity * Time.deltaTime);
+            var flags = _cc.Move(velocity * Time.deltaTime);
             _wasGrounded = _cc.isGrounded;
+            // Head bump: stop rising instead of sliding along the ceiling
+            if ((flags & CollisionFlags.Above) != 0 && _verticalVelocity > 0f) _verticalVelocity = 0f;
+            _airborne = !_wasGrounded && !CheckGroundWithin(0.15f);
 
             // Grounded height jumps (curbs, dais steps) snap the capsule instantly; ease the avatar instead.
             float dy = transform.position.y - yBefore;
@@ -263,6 +281,18 @@ namespace IEEE.Noosphere.Player
                 if (_rightForearm != null) _rightForearm.localRotation = Quaternion.Slerp(_rightForearm.localRotation, Quaternion.Euler(-8f, 0f, 0f), dt);
                 if (_torso != null) _torso.localRotation = Quaternion.Slerp(_torso.localRotation, Quaternion.identity, dt);
                 _avatarRoot.localPosition = new Vector3(0f, _avatarBaseLocalY + idleBreath + _stepSmoothOffset, 0f);
+            }
+
+            if (_airborne)
+            {
+                // Mid-air tuck: knees up, arms raised for balance
+                float k = 1f - Mathf.Exp(-16f * Time.deltaTime);
+                if (_leftLeg != null) _leftLeg.localRotation = Quaternion.Slerp(_leftLeg.localRotation, Quaternion.Euler(-38f, 0f, 0f), k);
+                if (_rightLeg != null) _rightLeg.localRotation = Quaternion.Slerp(_rightLeg.localRotation, Quaternion.Euler(-22f, 0f, 0f), k);
+                if (_leftShin != null) _leftShin.localRotation = Quaternion.Slerp(_leftShin.localRotation, Quaternion.Euler(52f, 0f, 0f), k);
+                if (_rightShin != null) _rightShin.localRotation = Quaternion.Slerp(_rightShin.localRotation, Quaternion.Euler(40f, 0f, 0f), k);
+                if (_leftArm != null) _leftArm.localRotation = Quaternion.Slerp(_leftArm.localRotation, Quaternion.Euler(-30f, 0f, 28f), k);
+                if (_rightArm != null) _rightArm.localRotation = Quaternion.Slerp(_rightArm.localRotation, Quaternion.Euler(-30f, 0f, -28f), k);
             }
 
             if (_interactPulse > 0f)

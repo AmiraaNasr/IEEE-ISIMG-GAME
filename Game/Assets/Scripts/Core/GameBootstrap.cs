@@ -269,9 +269,11 @@ namespace IEEE.Noosphere.Core
             var c = destinationManager?.GetCommunity(communityId);
             if (c == null) return;
             bool done = progressionManager != null && progressionManager.IsCommunityCompleted(communityId);
-            string status = done ? "Knowledge fragment already restored" : "Find the quiz station by the portal to restore its fragment";
+            string status = done
+                ? $"{c.shortName} quiz completed: its fragment already powers the Core."
+                : $"Take the {c.shortName} quiz at the kiosk beside the {c.shortName} portal.";
             audioManager?.PlayClick();
-            uiManager?.ShowToast($"Entering {c.destinationName} • {c.fullName}\n{status}", 4.0f);
+            uiManager?.ShowToast($"Welcome to the {c.shortName} island: {c.fullName}\n{status}", 4.0f);
         }
 
         private void ShowProgressToast(string completedId)

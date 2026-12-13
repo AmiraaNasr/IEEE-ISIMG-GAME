@@ -36,6 +36,16 @@ namespace IEEE.Noosphere.Player
         private InputAction _mapAction;
         private InputAction _pauseAction;
         private InputAction _cameraToggleAction;
+        private InputAction _jumpAction;
+        private float _jumpPressedTime = -10f;
+
+        /// <summary>True once per press if Jump was pressed within the last 0.15 s (input buffer).</summary>
+        public bool ConsumeJump()
+        {
+            if (Time.unscaledTime - _jumpPressedTime > 0.15f) return false;
+            _jumpPressedTime = -10f;
+            return true;
+        }
 
         private void Awake()
         {
@@ -95,12 +105,18 @@ namespace IEEE.Noosphere.Player
             _cameraToggleAction.AddBinding("<Keyboard>/v");
             _cameraToggleAction.AddBinding("<Gamepad>/rightStickPress");
 
+            // A is Interact, so the pad jumps on the right bumper
+            _jumpAction = new InputAction("Jump", InputActionType.Button);
+            _jumpAction.AddBinding("<Keyboard>/space");
+            _jumpAction.AddBinding("<Gamepad>/rightShoulder");
+
             _interactAction.performed += ctx => { DetectDevice(ctx); OnInteractPressed?.Invoke(); };
             _cancelAction.performed += ctx => { DetectDevice(ctx); OnCancelPressed?.Invoke(); };
             _infoAction.performed += ctx => { DetectDevice(ctx); OnInfoPressed?.Invoke(); };
             _mapAction.performed += ctx => { DetectDevice(ctx); OnMapPressed?.Invoke(); };
             _pauseAction.performed += ctx => { DetectDevice(ctx); OnPausePressed?.Invoke(); };
             _cameraToggleAction.performed += ctx => { DetectDevice(ctx); OnCameraTogglePressed?.Invoke(); };
+            _jumpAction.performed += ctx => { DetectDevice(ctx); _jumpPressedTime = Time.unscaledTime; };
         }
 
         private void OnEnable()
@@ -116,6 +132,7 @@ namespace IEEE.Noosphere.Player
             _mapAction?.Enable();
             _pauseAction?.Enable();
             _cameraToggleAction?.Enable();
+            _jumpAction?.Enable();
             InputSystem.onEvent += OnInputSystemEvent;
         }
 
@@ -132,6 +149,7 @@ namespace IEEE.Noosphere.Player
             _mapAction?.Disable();
             _pauseAction?.Disable();
             _cameraToggleAction?.Disable();
+            _jumpAction?.Disable();
             InputSystem.onEvent -= OnInputSystemEvent;
         }
 

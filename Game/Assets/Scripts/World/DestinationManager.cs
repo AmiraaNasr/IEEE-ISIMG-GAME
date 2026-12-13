@@ -40,7 +40,7 @@ namespace IEEE.Noosphere.World
                 summary = "Explores Artificial Intelligence, Machine Learning, Neural Networks, Optimization, and Intelligent Systems.",
                 badgeId = "BADGE_CIS",
                 badgeTitle = "AI Explorer",
-                accentColor = new Color(0.58f, 0.24f, 1f)
+                accentColor = new Color(0.149f, 0.706f, 0.890f)
             });
 
             AddCommunity(new CommunityDefinition
@@ -53,7 +53,7 @@ namespace IEEE.Noosphere.World
                 summary = "Covers Software Engineering, Algorithms, Cybersecurity, Databases, Cloud Systems, and Digital Networks.",
                 badgeId = "BADGE_CS",
                 badgeTitle = "Digital Thinker",
-                accentColor = new Color(0f, 0.90f, 0.46f)
+                accentColor = new Color(0.976f, 0.639f, 0.110f)
             });
 
             AddCommunity(new CommunityDefinition
@@ -66,7 +66,7 @@ namespace IEEE.Noosphere.World
                 summary = "Focuses on Autonomous Robots, Sensors, Actuators, Control Systems, Feedback Loops, and Automation.",
                 badgeId = "BADGE_RAS",
                 badgeTitle = "Robotics Pioneer",
-                accentColor = new Color(1f, 0.48f, 0f)
+                accentColor = new Color(0.325f, 0.220f, 0.302f)
             });
 
             AddCommunity(new CommunityDefinition
@@ -79,7 +79,7 @@ namespace IEEE.Noosphere.World
                 summary = "Connects Engineering to Smart Factories, PLCs, Predictive Maintenance, Digital Twins, and Energy Optimization.",
                 badgeId = "BADGE_IAS",
                 badgeTitle = "Industry Innovator",
-                accentColor = new Color(1f, 0.74f, 0.08f)
+                accentColor = new Color(0.0f, 0.604f, 0.267f)
             });
 
             AddCommunity(new CommunityDefinition
@@ -92,7 +92,7 @@ namespace IEEE.Noosphere.World
                 summary = "An IEEE Affinity Group inspiring and supporting women in STEM through mentorship, leadership, and inclusive innovation.",
                 badgeId = "BADGE_WIE",
                 badgeTitle = "Engineering Leader",
-                accentColor = new Color(1f, 0.18f, 0.50f)
+                accentColor = new Color(0.475f, 0.212f, 0.557f)
             });
 
             AddCommunity(new CommunityDefinition
@@ -105,7 +105,7 @@ namespace IEEE.Noosphere.World
                 summary = "An IEEE Affinity Group applying sustainable, accessible technology to solve real-world community and humanitarian challenges.",
                 badgeId = "BADGE_SIGHT",
                 badgeTitle = "Humanitarian Innovator",
-                accentColor = new Color(0f, 0.88f, 1f)
+                accentColor = new Color(1f, 1f, 1f)
             });
 
             WelcomePavilionDef = new CommunityDefinition

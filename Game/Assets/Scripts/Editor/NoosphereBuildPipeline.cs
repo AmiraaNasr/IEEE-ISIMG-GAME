@@ -103,6 +103,10 @@ namespace IEEE.Noosphere.Editor
 
         private static void ConfigureSpriteImporters(string folderAssetPath)
         {
+            // Official logo: its small "IEEE Student Branch" line needs resolution + mipmaps to stay legible
+            // when the 5622 px source is drawn ~400 px wide in the HUD.
+            bool isLogo = folderAssetPath.Contains("OfficialLogo");
+            int maxSize = isLogo ? 2048 : 1024;
             string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { folderAssetPath });
             foreach (string guid in guids)
             {
@@ -120,9 +124,15 @@ namespace IEEE.Noosphere.Editor
                         ti.alphaIsTransparency = true;
                         dirty = true;
                     }
-                    if (ti.maxTextureSize > 1024)
+                    if (ti.maxTextureSize != maxSize)
                     {
-                        ti.maxTextureSize = 1024;
+                        ti.maxTextureSize = maxSize;
+                        dirty = true;
+                    }
+                    if (isLogo && (!ti.mipmapEnabled || ti.textureCompression != TextureImporterCompression.Uncompressed))
+                    {
+                        ti.mipmapEnabled = true;
+                        ti.textureCompression = TextureImporterCompression.Uncompressed;
                         dirty = true;
                     }
                     if (dirty) ti.SaveAndReimport();

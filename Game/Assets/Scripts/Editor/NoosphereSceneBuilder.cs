@@ -56,7 +56,7 @@ namespace IEEE.Noosphere.Editor
                 categoryTag = "Technical Chapter", angleDeg = -64f,
                 landmarkFbx = "Assets/Models/CIS_Landmark.fbx",
                 iconPath = "Assets/Textures/Generated/icon_cis.png",
-                color = new Color(0.58f, 0.24f, 1.0f), matKey = "Mat_VioletGlow"
+                color = new Color(0.149f, 0.706f, 0.890f), matKey = "Mat_VioletGlow"
             },
             new PortalSpec
             {
@@ -64,7 +64,7 @@ namespace IEEE.Noosphere.Editor
                 categoryTag = "Technical Chapter", angleDeg = -44f,
                 landmarkFbx = "Assets/Models/CS_Landmark.fbx",
                 iconPath = "Assets/Textures/Generated/icon_cs.png",
-                color = new Color(0.0f, 0.90f, 0.46f), matKey = "Mat_EmeraldGlow"
+                color = new Color(0.976f, 0.639f, 0.110f), matKey = "Mat_EmeraldGlow"
             },
             new PortalSpec
             {
@@ -72,7 +72,7 @@ namespace IEEE.Noosphere.Editor
                 categoryTag = "Technical Chapter", angleDeg = -25f,
                 landmarkFbx = "Assets/Models/RAS_Landmark.fbx",
                 iconPath = "Assets/Textures/Generated/icon_ras.png",
-                color = new Color(1.0f, 0.48f, 0.0f), matKey = "Mat_AmberGlow"
+                color = new Color(0.325f, 0.220f, 0.302f), matKey = "Mat_AmberGlow"
             },
             new PortalSpec
             {
@@ -80,7 +80,7 @@ namespace IEEE.Noosphere.Editor
                 categoryTag = "Technical Chapter", angleDeg = 25f,
                 landmarkFbx = "Assets/Models/IAS_Landmark.fbx",
                 iconPath = "Assets/Textures/Generated/icon_ias.png",
-                color = new Color(1.0f, 0.74f, 0.08f), matKey = "Mat_GoldGlow"
+                color = new Color(0.0f, 0.604f, 0.267f), matKey = "Mat_GoldGlow"
             },
             new PortalSpec
             {
@@ -88,7 +88,7 @@ namespace IEEE.Noosphere.Editor
                 categoryTag = "Affinity Group", angleDeg = 44f,
                 landmarkFbx = "Assets/Models/WIE_Landmark.fbx",
                 iconPath = "Assets/Textures/Generated/icon_wie.png",
-                color = new Color(1.0f, 0.18f, 0.50f), matKey = "Mat_MagentaGlow"
+                color = new Color(0.475f, 0.212f, 0.557f), matKey = "Mat_MagentaGlow"
             },
             new PortalSpec
             {
@@ -96,7 +96,7 @@ namespace IEEE.Noosphere.Editor
                 categoryTag = "Affinity Group", angleDeg = 64f,
                 landmarkFbx = "Assets/Models/SIGHT_Landmark.fbx",
                 iconPath = "Assets/Textures/Generated/icon_sight.png",
-                color = new Color(0.0f, 0.88f, 1.0f), matKey = "Mat_CyanGlow"
+                color = new Color(1.0f, 1.0f, 1.0f), matKey = "Mat_CyanGlow"
             }
         };
 
@@ -253,7 +253,7 @@ namespace IEEE.Noosphere.Editor
             dict["Mat_AmberGlow"] = MakeMat("Mat_AmberGlow", new Color(1f, 0.48f, 0f), 0.2f, 0.85f, new Color(1f, 0.48f, 0f), 2.4f);
             dict["Mat_GoldGlow"] = MakeMat("Mat_GoldGlow", new Color(1f, 0.74f, 0.08f), 0.2f, 0.85f, new Color(1f, 0.74f, 0.08f), 2.3f);
             dict["Mat_TealGlow"] = MakeMat("Mat_TealGlow", new Color(0f, 0.82f, 0.72f), 0.2f, 0.85f, new Color(0f, 0.82f, 0.72f), 2.2f);
-            dict["Mat_EmeraldGlow"] = MakeMat("Mat_EmeraldGlow", new Color(0f, 0.90f, 0.46f), 0.2f, 0.85f, new Color(0f, 0.90f, 0.46f), 2.3f);
+            dict["Mat_EmeraldGlow"] = MakeMat("Mat_EmeraldGlow", new Color(0.976f, 0.639f, 0.110f), 0.2f, 0.85f, new Color(0.976f, 0.639f, 0.110f), 2.3f);
             dict["Mat_MagentaGlow"] = MakeMat("Mat_MagentaGlow", new Color(1f, 0.18f, 0.50f), 0.2f, 0.85f, new Color(1f, 0.18f, 0.50f), 2.4f);
 
             // Reflective glossy deck floor
@@ -1156,7 +1156,7 @@ namespace IEEE.Noosphere.Editor
             tmp.fontSize = fontSize;
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.color = color;
-            tmp.enableWordWrapping = true;
+            tmp.textWrappingMode = TextWrappingModes.Normal;
             var rt = go.GetComponent<RectTransform>();
             rt.sizeDelta = rectSize;
         }
